@@ -14,6 +14,8 @@
 
 ## 2. Aturan & Standar Dokumentasi
 
+- Setiap fitur pada bagian Planning wajib dipecah menjadi file dokumen terpisah menggunakan format penamaan `YYYY_MM_DD_HHMMSS_[feature_name].md` sebelum masuk ke tahap eksekusi.
+- Setiap file dokumen hanya boleh berisi satu fitur spesifik lengkap dengan alur testing-nya untuk memastikan konteks tetap kecil dan terfokus.
 - Tanpa menyertakan contoh baris kode dalam dokumen perancangan arsitektur.
 - Penamaan file menggunakan format tanggal berurut seperti (`YYYY_MM_DD_HHMMSS_nama_tugas.md`).
 - Struktur terbagi ke dalam tahapan yang tuntas dan mudah dipahami oleh programmer junior / cheap model dengan context parameter kecil.
