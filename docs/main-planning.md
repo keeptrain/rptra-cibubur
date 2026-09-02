@@ -4,7 +4,8 @@
 
 - Framework: Next.js (App Router)
 - Bahasa: TypeScript
-- Styling: Vanilla CSS & Tailwind CSS (Harmoni Emerald, Mint, & Dark Forest)
+- Styling: Vanilla CSS & Tailwind CSS
+- Component Library: Shadcn with Radix UI
 - Database & Backend: Supabase PostgreSQL (Auth + Row Level Security)
 - Package Manager: pnpm
 - Testing: Vitest
@@ -18,9 +19,17 @@
 - Struktur terbagi ke dalam tahapan yang tuntas dan mudah dipahami oleh programmer junior / cheap model dengan context parameter kecil.
 - Desain Mobile-First Thinking.
 
+## 3. Execution Rules
+
+- Service Layer (services.ts)
+  - Store all Supabase queries, database operations, and client initializations inside services.ts located in the feature's actions directory.
+  - Each service function should accept the necessary parameters, including cookies from the server environment.
+- Server Action Layer ([action-name].action.ts)
+  - Restrict this layer strictly to handling inputs, validations, and calling the service functions, keeping it completely decoupled from Supabase or direct database logic.
+
 ---
 
-## 3. Testing
+## 4. Testing
 
 - Folder testing contoh features/auth/**tests**/
   - Folder
@@ -30,6 +39,14 @@
 
 ## Planning
 
-- Install nuqs, wrap NuqsAdapter ke root layout
-- Beri saya saran ketika masuk ke halaman manajemen-agenda langsung inisiasi cari?q= default blabal atau tunggu trigger dulu dari client
-- Setelah itu rewrite semua state yang berhubuungan yang ada di manajemen agenda ke nuqs priority server dulu ya
+- Feature Agenda
+  - Implementasi hadir untuk pengguna yang sudah login ,
+    - bearti buat tabel baru untuk catat pengguna yang hadir pada agenda tertentu buat seefesien mungkin
+    - harus dari dashboard pada component Agenda Terdekat untuk click ikuti / hadir
+    - bisa melakukan tidak hadir / batal hadir
+  - Implementasi fitur untuk menampilkan daftar pengguna yang hadir pada agenda tertentu untuk dashboard admin
+    - untuk sekarang tampilin by email bearti
+    - implementasikan hitung jumlah pengguna yang hadir pada agenda tertentu secara efisien untuk di tampilkan di adapter agenda pada user, manajemen agenda, dan halaman ppublic/agenda
+  - Implementasi fitur saran agenda untuk guest user 
+    - Sekarang udah ada form dan list uinya tinggal implementasikan logic
+  - 

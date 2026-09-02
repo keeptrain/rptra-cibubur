@@ -13,6 +13,12 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - please don't return so many text when result task is just a single line code
 - always pnpm package manager
 
+
+## Execution Rules
+
+- When query using supabase make sure put it as services.ts on features/(feature-name)/actions/services.ts
+- that function for each service define cookies from outside so it will be called from Server Action
+
 ## Structure
 
 - src/app
