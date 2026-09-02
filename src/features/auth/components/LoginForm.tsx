@@ -5,12 +5,14 @@ import { Button } from "@/components/ui/button";
 import EmailStep from "./EmailStep";
 import OtpStep from "./OtpStep";
 import { STATIC_ENV } from "@/lib/static-env";
+import {
+  NativeSelect,
+  NativeSelectOption,
+} from "@/components/ui/native-select";
 
 export default function LoginForm() {
   const [step, setStep] = useState<"email" | "otp">("email");
-  const [email, setEmail] = useState(
-    STATIC_ENV.isProduction ? "" : "remajamesjid1945@gmail.com",
-  );
+  const [email, setEmail] = useState("");
 
   const handleEmailSuccessNext = (submittedEmail: string) => {
     setEmail(submittedEmail);
@@ -61,13 +63,21 @@ export default function LoginForm() {
               onSuccessNext={handleEmailSuccessNext}
             />
             {!STATIC_ENV.isProduction && (
-              <Button
-                variant="outline"
-                onClick={() => setEmail("admin@gmail.com")}
-                className="mt-4 w-full"
+              <NativeSelect
+                className="mt-6 w-full"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
               >
-                Login sebagai admin
-              </Button>
+                <NativeSelectOption value="" disabled>
+                  Pilih user
+                </NativeSelectOption>
+                <NativeSelectOption value="admin@gmail.com">
+                  Admin
+                </NativeSelectOption>
+                <NativeSelectOption value="cgilang02@gmail.com">
+                  User
+                </NativeSelectOption>
+              </NativeSelect>
             )}
           </>
         ) : (
