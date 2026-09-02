@@ -2,7 +2,7 @@
 
 import { useTransition } from "react";
 import { Button } from "@/components/ui/button";
-import { toggleAttendanceAction } from "../actions/attendingAction.action";
+import { toggleAttendanceAction } from "../actions/attendingAction";
 import { Check, UserPlus } from "lucide-react";
 
 interface AttendanceButtonProps {

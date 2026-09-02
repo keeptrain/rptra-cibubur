@@ -63,7 +63,7 @@ vi.mock("@/lib/supabase/server", () => ({
 import {
   toggleAttendanceAction,
   getAgendaAttendeesAction,
-} from "../../actions/attendingAction.action";
+} from "../../actions/attendingAction";
 import {
   joinAgendaAttendanceService,
   leaveAgendaAttendanceService,
