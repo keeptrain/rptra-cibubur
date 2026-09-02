@@ -157,7 +157,7 @@ function ResendButton({
   isPending: boolean;
   state: OtpFormState;
 }) {
-  const [cooldown, setCooldown] = useState(0);
+  const [cooldown, setCooldown] = useState(60);
   const [lastProcessedState, setLastProcessedState] = useState<unknown>(null);
 
   // Memicu cooldown hanya saat state berubah DAN bernilai sukses resend (aman dari linter & tanpa efek samping sinkron luar)

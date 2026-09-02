@@ -4,13 +4,12 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import EmailStep from "./EmailStep";
 import OtpStep from "./OtpStep";
-
-const isProduction = process.env.NODE_ENV === "production";
+import { STATIC_ENV } from "@/lib/static-env";
 
 export default function LoginForm() {
   const [step, setStep] = useState<"email" | "otp">("email");
   const [email, setEmail] = useState(
-    isProduction ? "" : "remajamesjid1945@gmail.com",
+    STATIC_ENV.isProduction ? "" : "remajamesjid1945@gmail.com",
   );
 
   const handleEmailSuccessNext = (submittedEmail: string) => {
@@ -61,7 +60,7 @@ export default function LoginForm() {
               defaultEmail={email}
               onSuccessNext={handleEmailSuccessNext}
             />
-            {!isProduction && (
+            {!STATIC_ENV.isProduction && (
               <Button
                 variant="outline"
                 onClick={() => setEmail("admin@gmail.com")}
