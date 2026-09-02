@@ -17,6 +17,7 @@ import { AgendaStatus, FILTER_MANAGEMENT_AGENDA } from "../constants/agendas";
 import FilterCard from "./management/FilterCard";
 import AgendaListSkeleton from "./skeleton/AgendaListSkeleton";
 import { isEventTimePassed } from "../utils/isEventTimePassed";
+import { Users } from "lucide-react";
 
 export interface AgendaItem {
   id: string;
@@ -28,6 +29,7 @@ export interface AgendaItem {
   organizer: string;
   description: string;
   status: "UPCOMING" | "COMPLETED";
+  attendeeCount?: number;
 }
 
 interface AgendaListSectionProps {
@@ -239,6 +241,12 @@ export default function AgendaListSection({
                       <User className="size-3 text-slate-400" />
                       {item.organizer}
                     </span>
+                    {item.attendeeCount !== undefined ? (
+                      <span className="flex items-center gap-1 font-semibold text-emerald-600">
+                        <Users className="size-3" />
+                        {item.attendeeCount} Hadir
+                      </span>
+                    ) : null}
                   </div>
                 </div>
 

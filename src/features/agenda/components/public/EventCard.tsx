@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Clock, MapPin, User, ArrowUpRight } from "lucide-react";
+import { Clock, MapPin, User, ArrowUpRight, Users } from "lucide-react";
 import { AgendaItem as PublicAgendaItem } from "../../constants/agendas";
 
 interface EventCardProps {
-  item: PublicAgendaItem;
+  item: PublicAgendaItem & { attendeeCount?: number };
 }
 
 export default function EventCard({ item }: EventCardProps) {
@@ -66,6 +66,15 @@ export default function EventCard({ item }: EventCardProps) {
               <span className="flex items-center gap-1">
                 <User className="size-3.5 shrink-0 text-slate-400" />
                 {item.instructor}
+              </span>
+            </>
+          ) : null}
+          {item.attendeeCount !== undefined ? (
+            <>
+              <span>|</span>
+              <span className="flex items-center gap-1 text-emerald-600 font-semibold">
+                <Users className="size-3.5 shrink-0" />
+                {item.attendeeCount} Hadir
               </span>
             </>
           ) : null}

@@ -65,8 +65,27 @@ export async function getManagementAgenda(
       filteredPendingAgendas.length,
     );
 
+    const agendaIds = filteredPendingAgendas.map((a) => a.id);
+    const attendanceCounts: Record<string, number> = {};
+    if (agendaIds.length > 0) {
+      const { data: attendances } = await supabase
+        .from("agenda_attendances")
+        .select("agenda_id")
+        .in("agenda_id", agendaIds);
+
+      attendances?.forEach((row) => {
+        if (row.agenda_id) {
+          attendanceCounts[row.agenda_id] =
+            (attendanceCounts[row.agenda_id] || 0) + 1;
+        }
+      });
+    }
+
     return {
-      agendas: filteredPendingAgendas,
+      agendas: filteredPendingAgendas.map((a) => ({
+        ...a,
+        attendeeCount: attendanceCounts[a.id] || 0,
+      })),
       metrics,
       currentMonth: targetMonth,
       currentYear: targetYear,
@@ -97,8 +116,27 @@ export async function getManagementAgenda(
     return matchesStatus && matchesSearch;
   });
 
+  const agendaIds = filteredAgendas.map((a) => a.id);
+  const attendanceCounts: Record<string, number> = {};
+  if (agendaIds.length > 0) {
+    const { data: attendances } = await supabase
+      .from("agenda_attendances")
+      .select("agenda_id")
+      .in("agenda_id", agendaIds);
+
+    attendances?.forEach((row) => {
+      if (row.agenda_id) {
+        attendanceCounts[row.agenda_id] =
+          (attendanceCounts[row.agenda_id] || 0) + 1;
+      }
+    });
+  }
+
   return {
-    agendas: filteredAgendas,
+    agendas: filteredAgendas.map((a) => ({
+      ...a,
+      attendeeCount: attendanceCounts[a.id] || 0,
+    })),
     metrics,
     currentMonth: targetMonth,
     currentYear: targetYear,

@@ -36,7 +36,24 @@ export async function getPublicAgendas(selectedDayParam?: string) {
   const defaultDayDate = next7Days[0]?.dateStr || "";
   const activeDay = selectedDayParam || defaultDayDate;
 
-  const formattedAgendas: PublicAgendaItem[] =
+  // Fetch attendance counts in parallel
+  const agendaIds = dbAgendas.map((a) => a.id);
+  const attendanceCounts: Record<string, number> = {};
+  if (agendaIds.length > 0) {
+    const { data: attendances } = await supabase
+      .from("agenda_attendances")
+      .select("agenda_id")
+      .in("agenda_id", agendaIds);
+
+    attendances?.forEach((row) => {
+      if (row.agenda_id) {
+        attendanceCounts[row.agenda_id] =
+          (attendanceCounts[row.agenda_id] || 0) + 1;
+      }
+    });
+  }
+
+  const formattedAgendas: (PublicAgendaItem & { attendeeCount?: number })[] =
     dbAgendas.length > 0
       ? dbAgendas.map((item) => {
           const isToday = item.eventDate === serverWibToday;
@@ -63,6 +80,7 @@ export async function getPublicAgendas(selectedDayParam?: string) {
             description: item.description,
             isToday,
             isOngoing,
+            attendeeCount: attendanceCounts[item.id] || 0,
           };
         })
       : [];

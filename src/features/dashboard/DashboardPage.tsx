@@ -2,11 +2,13 @@ import Link from "next/link";
 import { getCurrentUser } from "../auth/lib/getUser";
 import DashboardAdminSection from "./components/DashboardAdminSection";
 import DashboardUserSection from "./components/DashboardUserSection";
-import { TreesIcon, User, ShieldCheck } from "lucide-react";
+import { TreesIcon } from "lucide-react";
+import { getDashboardUserAgendas } from "../agenda/api/getDashboardUserAgendas";
 
 export default async function DashboardPage() {
   const user = await getCurrentUser();
   const isAdmin = user?.app_metadata?.role === "admin";
+  const userAgendas = !isAdmin ? await getDashboardUserAgendas() : [];
 
   return (
     <main className="flex-1">
@@ -30,7 +32,11 @@ export default async function DashboardPage() {
           </div>
         </header>
 
-        {isAdmin ? <DashboardAdminSection /> : <DashboardUserSection />}
+        {isAdmin ? (
+          <DashboardAdminSection />
+        ) : (
+          <DashboardUserSection agendas={userAgendas} />
+        )}
       </div>
     </main>
   );

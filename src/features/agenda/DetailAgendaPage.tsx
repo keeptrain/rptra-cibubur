@@ -3,6 +3,7 @@ import PageHeader from "@/components/shared/PageHeader";
 import DetailAgendaSkeleton from "./components/skeleton/DetailAgendaSkeleton";
 import { AgendaDetailContent } from "./components/shared/DetailAgendaContent";
 import DetailAgendaActions from "./components/DetailAgendaActions";
+import AttendeesSection from "./components/management/AttendeesSection";
 
 interface DetailAgendaPageProps {
   params: Promise<{ id?: string }>;
@@ -25,11 +26,14 @@ export default async function DetailAgendaPage({
 
         {/* REACT SUSPENSE BOUNDARY WITH SKELETON FALLBACK */}
         <Suspense fallback={<DetailAgendaSkeleton />}>
-          <div className="rounded-xl border border-zinc-200 bg-white p-6 text-left shadow-2xs sm:p-8">
+          <div className="space-y-6 rounded-xl border border-zinc-200 bg-white p-6 text-left shadow-2xs sm:p-8">
             <AgendaDetailContent
               id={targetId}
               renderActions={(agenda) => (
-                <DetailAgendaActions id={agenda.id} status={agenda.status} />
+                <div className="space-y-6">
+                  <AttendeesSection agendaId={agenda.id} />
+                  <DetailAgendaActions id={agenda.id} status={agenda.status} />
+                </div>
               )}
             />
           </div>

@@ -13,6 +13,7 @@ export interface DetailAgendaItem {
   bannerUrl: string;
   description: string;
   status: "UPCOMING" | "COMPLETED";
+  attendeeCount?: number;
 }
 
 export async function getAgendaById(
@@ -33,7 +34,10 @@ export async function getAgendaById(
       return null;
     }
 
-    await new Promise((resolve) => setTimeout(resolve, 500));
+    const { count: attendeeCount } = await supabase
+      .from("agenda_attendances")
+      .select("*", { count: "exact", head: true })
+      .eq("agenda_id", idOrSlug);
 
     return {
       id: data.id,
@@ -48,6 +52,7 @@ export async function getAgendaById(
       bannerUrl: "/images/rptra-cibubur.webp",
       description: data.description || "-",
       status: data.status || "UPCOMING",
+      attendeeCount: attendeeCount || 0,
     };
   } catch {
     return null;

@@ -172,16 +172,23 @@ export default function DetailAgendaCard({
           </div>
         </div>
 
-        {/* FULL DESCRIPTION SECTION */}
-        <div className="space-y-2">
-          <h3 className="flex items-center gap-2 text-xs font-bold tracking-wider text-zinc-900 uppercase">
-            <FileText className="size-4 text-zinc-500" />
-            Deskripsi & Rincian Kegiatan
-          </h3>
-          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/50 p-4 text-xs leading-relaxed font-medium whitespace-pre-line text-zinc-700">
-            {agenda.description}
+          {/* FULL DESCRIPTION SECTION */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <h3 className="flex items-center gap-2 text-xs font-bold tracking-wider text-zinc-900 uppercase">
+                <FileText className="size-4 text-zinc-500" />
+                Deskripsi & Rincian Kegiatan
+              </h3>
+              {agenda.attendeeCount !== undefined && (
+                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                  {agenda.attendeeCount} Warga Hadir
+                </span>
+              )}
+            </div>
+            <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/50 p-4 text-xs leading-relaxed font-medium whitespace-pre-line text-zinc-700">
+              {agenda.description}
+            </div>
           </div>
-        </div>
 
         {/* SECONDARY IMAGE (DOCUMENTATION AT THE BOTTOM, NOT HERO BANNER) */}
         {agenda.bannerUrl ? (
