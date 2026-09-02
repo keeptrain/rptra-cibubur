@@ -47,6 +47,5 @@
   - Implementasi fitur untuk menampilkan daftar pengguna yang hadir pada agenda tertentu untuk dashboard admin
     - untuk sekarang tampilin by email bearti
     - implementasikan hitung jumlah pengguna yang hadir pada agenda tertentu secara efisien untuk di tampilkan di adapter agenda pada user, manajemen agenda, dan halaman ppublic/agenda
-  - Implementasi fitur saran agenda untuk guest user 
-    - Sekarang udah ada form dan list uinya tinggal implementasikan logic
-  - 
+  - Implementasi fitur saran agenda untuk guest user
+    - Sekarang udah ada form dan list uinya tinggal implementasikan logic create dan tampil di dashboard admin
