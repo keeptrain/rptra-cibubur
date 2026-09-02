@@ -6,18 +6,34 @@ import type { HeroAgenda } from "@/features/landing/actions/service";
 function AgendaTerdekat({ agenda }: { agenda: HeroAgenda | null }) {
   if (!agenda) {
     return (
-      <>
-        <h3 className="text-lg font-semibold tracking-wide text-white sm:text-xl">
-          Belum ada agenda terdekat
+      <div>
+        <h3 className="text-lg font-medium tracking-wide text-white sm:text-xl">
+          Belum ada nih...
         </h3>
-        <div className="pt-3">
-          <Button asChild>
+        <p className="mt-1 text-sm text-white/80">
+          Taman lagi jeda — yuk jadi yang pertama usul kegiatan!
+        </p>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Button
+            asChild
+            size="sm"
+            variant="secondary"
+            className="bg-white text-emerald-800 hover:bg-emerald-50"
+          >
+            <Link href="/ajukan-kegiatan">Ajukan Ide</Link>
+          </Button>
+          <Button
+            asChild
+            size="sm"
+            variant="outline"
+            className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:text-white"
+          >
             <Link href="/agenda">
               Explore Agenda <ArrowUpRightIcon className="size-4" />
             </Link>
           </Button>
         </div>
-      </>
+      </div>
     );
   }
   return (
@@ -61,9 +77,7 @@ function KegiatanTerakhir({ agenda }: { agenda: HeroAgenda | null }) {
         <h3 className="text-primary line-clamp-2 text-sm leading-tight font-semibold sm:text-base">
           {agenda.title}
         </h3>
-        <p className="text-foreground text-sm">
-          {agenda.formattedDate} <br /> {agenda.location}
-        </p>
+        <p className="text-foreground text-sm"> {agenda.formattedDate}</p>
       </div>
       <Button asChild variant="link" className="w-fit p-0">
         <Link href={`/agenda/${agenda.id}`}>
@@ -83,7 +97,7 @@ export default function HeroBottom({ nearest, latest }: HeroBottomProps) {
   return (
     <div className="grid shrink-0 grid-cols-1 divide-y divide-emerald-100 border-t border-emerald-200/70 bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
       {/* Agenda Terdekat */}
-      <div className="relative flex flex-col justify-between space-y-3 overflow-hidden bg-linear-to-b from-emerald-600 via-teal-700 to-emerald-800 p-5 sm:space-y-4 sm:p-6 lg:p-8">
+      <div className="relative flex flex-col justify-between overflow-hidden bg-linear-to-b from-emerald-600 via-teal-700 to-emerald-800 p-5 sm:p-6 lg:p-8">
         <div className="relative z-10 flex items-center gap-2">
           <CalendarIcon className="size-5 text-white sm:size-6" />
           <span className="rounded-full bg-white/20 px-2.5 py-1 text-xs font-semibold tracking-widest text-white uppercase">
@@ -94,7 +108,7 @@ export default function HeroBottom({ nearest, latest }: HeroBottomProps) {
       </div>
 
       {/* Kegiatan Terakhir */}
-      <div className="flex flex-col justify-between space-y-3 p-5 sm:space-y-4 sm:p-6 lg:p-8">
+      <div className="flex flex-col justify-between p-5 sm:space-y-4 sm:p-6 lg:p-8">
         <div className="flex items-center gap-2">
           <HistoryIcon className="size-5 text-emerald-700 sm:size-6" />
           <span className="text-xs font-semibold tracking-widest text-emerald-700 uppercase">
