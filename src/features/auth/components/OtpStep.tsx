@@ -8,7 +8,7 @@ import {
   InputOTPGroup,
   InputOTPSlot,
 } from "@/components/ui/input-otp";
-import { sendOtp, verifyOtpAction } from "../actions/loginActions";
+import { sendOtpAction, verifyOtpAction } from "../actions/loginActions";
 import { Input } from "@/components/ui/input";
 import TurnstileWidget from "@/components/TurnstileWidget";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
@@ -23,7 +23,7 @@ async function otpFormAction(_prevState: unknown, formData: FormData) {
   const intent = formData.get("intent");
   if (intent === "resend") {
     formData.set("mode", "resend");
-    return sendOtp(_prevState, formData);
+    return sendOtpAction(_prevState, formData);
   }
   return verifyOtpAction(_prevState, formData);
 }

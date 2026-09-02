@@ -94,7 +94,10 @@ const SendOtpSchema = v.object({
   ),
 });
 
-export async function sendOtp(_prevState: unknown, formData: FormData) {
+export async function sendOtpAction(
+  _prevState: unknown,
+  formData: FormData,
+) {
   // 1. Validation step
   const validationResult = v.safeParse(SendOtpSchema, {
     email: formData.get("email"),
@@ -156,4 +159,4 @@ export async function sendOtp(_prevState: unknown, formData: FormData) {
   }
 }
 
-export type SendOtpActionReturn = Awaited<ReturnType<typeof sendOtp>>;
+export type SendOtpActionReturn = Awaited<ReturnType<typeof sendOtpAction>>;

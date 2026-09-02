@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { sendOtp, verifyOtpAction } from "../../actions/loginActions";
+import { sendOtpAction, verifyOtpAction } from "../../actions/loginActions";
 
 // Mock next/headers
 vi.mock("next/headers", () => ({
@@ -30,7 +30,7 @@ vi.mock("../../actions/service", () => ({
 import { verifyTurnstile } from "@/lib/turnstile";
 import { sendingOtp } from "../../actions/service";
 
-describe("sendOtp — email step", () => {
+describe("sendOtpAction — email step", () => {
   beforeEach(() => vi.clearAllMocks());
 
   it("should reject empty email", async () => {
@@ -38,7 +38,7 @@ describe("sendOtp — email step", () => {
     fd.set("email", "");
     fd.set("mode", "send");
     fd.set("cf-turnstile-response", "tok");
-    const res = await sendOtp(null, fd);
+    const res = await sendOtpAction(null, fd);
     expect(res.success).toBe(false);
     expect(res.error).toMatch(/tidak boleh kosong|tidak valid/i);
   });
@@ -48,7 +48,7 @@ describe("sendOtp — email step", () => {
     fd.set("email", "user@yahoo.com");
     fd.set("mode", "send");
     fd.set("cf-turnstile-response", "tok");
-    const res = await sendOtp(null, fd);
+    const res = await sendOtpAction(null, fd);
     expect(res.success).toBe(false);
     expect(res.error).toMatch(/@gmail\.com/);
   });
@@ -58,7 +58,7 @@ describe("sendOtp — email step", () => {
     fd.set("email", "warga@gmail.com");
     fd.set("mode", "send");
     fd.set("cf-turnstile-response", "tok");
-    const res = await sendOtp(null, fd);
+    const res = await sendOtpAction(null, fd);
     expect(res.success).toBe(true);
   });
 
@@ -68,7 +68,7 @@ describe("sendOtp — email step", () => {
     fd.set("email", "warga@gmail.com");
     fd.set("mode", "send");
     fd.set("cf-turnstile-response", "bad");
-    const res = await sendOtp(null, fd);
+    const res = await sendOtpAction(null, fd);
     expect(res.success).toBe(false);
     expect(res.error).toMatch(/keamanan gagal/i);
   });
