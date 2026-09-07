@@ -11,7 +11,7 @@ vi.mock("next/cache", () => ({
 }));
 
 const mockGetUser = vi.fn();
-const mockUpsert = vi.fn();
+const mockInsert = vi.fn();
 const mockDelete = vi.fn();
 const mockSelect = vi.fn();
 
@@ -23,7 +23,7 @@ vi.mock("@/lib/supabase/server", () => ({
     from: vi.fn().mockImplementation((table: string) => {
       if (table === "agenda_attendances") {
         return {
-          upsert: mockUpsert.mockReturnValue({
+          insert: mockInsert.mockReturnValue({
             select: vi.fn().mockReturnValue({
               single: vi.fn().mockResolvedValue({
                 data: { id: "att-123", agenda_id: "agenda-1", user_id: "user-1" },
@@ -67,7 +67,7 @@ import {
 import {
   joinAgendaAttendanceService,
   leaveAgendaAttendanceService,
-} from "../../actions/services";
+} from "../../actions/_services";
 
 describe("Agenda Attendance Feature Unit Tests", () => {
   beforeEach(() => {

@@ -1,14 +1,21 @@
 import { cookies } from "next/headers";
-import { getAgendaAttendeesAdminService } from "../../actions/services";
+import { getAgendaAttendeesAdminService } from "../../actions/_services";
 import { Users, Mail, Clock } from "lucide-react";
 
 interface AttendeesModalProps {
   agendaId: string;
 }
 
-export default async function AttendeesSection({ agendaId }: AttendeesModalProps) {
+export default async function AttendeesSection({
+  agendaId,
+}: AttendeesModalProps) {
   const cookieStore = await cookies();
-  let attendees: Array<{ id: string; userId: string; email: string | null; createdAt: string }> = [];
+  let attendees: Array<{
+    id: string;
+    userId: string;
+    email: string | null;
+    createdAt: string;
+  }> = [];
   try {
     attendees = await getAgendaAttendeesAdminService(agendaId, cookieStore);
   } catch {
@@ -29,7 +36,7 @@ export default async function AttendeesSection({ agendaId }: AttendeesModalProps
           Belum ada pengguna yang mendaftar hadir pada agenda ini.
         </p>
       ) : (
-        <div className="divide-y divide-slate-200/60 max-h-48 overflow-y-auto">
+        <div className="max-h-48 divide-y divide-slate-200/60 overflow-y-auto">
           {attendees.map((attendee, idx) => (
             <div
               key={attendee.id}

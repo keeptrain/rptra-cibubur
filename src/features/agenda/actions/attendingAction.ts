@@ -8,7 +8,7 @@ import {
   checkUserAttendanceStatusService,
   getAgendaAttendeesAdminService,
   AttendeeInfo,
-} from "./services";
+} from "./_services";
 
 export interface AttendanceActionResult {
   success: boolean;

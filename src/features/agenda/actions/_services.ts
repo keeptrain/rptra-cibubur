@@ -28,17 +28,18 @@ export async function joinAgendaAttendanceService(
 
   const { data, error } = await supabase
     .from("agenda_attendances")
-    .upsert(
-      {
-        agenda_id: agendaId,
-        user_id: user.id,
-      },
-      { onConflict: "agenda_id,user_id" },
-    )
+    .insert({
+      agenda_id: agendaId,
+      user_id: user.id,
+    })
     .select()
     .single();
 
   if (error) {
+    // If already inserted (duplicate key / unique constraint), ignore or return
+    if (error.code === "23505") {
+      return { agenda_id: agendaId, user_id: user.id };
+    }
     throw new Error(`Gagal mencatat kehadiran: ${error.message}`);
   }
 

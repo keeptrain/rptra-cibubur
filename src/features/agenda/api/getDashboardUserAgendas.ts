@@ -4,7 +4,7 @@ import { getCurrentWibDateDetails } from "../utils/utils";
 import {
   getUserAttendingAgendaIdsService,
   getAgendaAttendanceCountsService,
-} from "../actions/services";
+} from "../actions/_services";
 
 export interface DashboardUserAgendaItem {
   id: string;

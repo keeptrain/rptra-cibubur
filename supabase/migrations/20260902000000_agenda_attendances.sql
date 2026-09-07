@@ -15,7 +15,7 @@ create index if not exists idx_agenda_attendances_user_id on public.agenda_atten
 alter table public.agenda_attendances enable row level security;
 
 -- 4. Grant table-level permissions
-grant select, insert, delete on public.agenda_attendances to authenticated;
+grant select, insert, update, delete on public.agenda_attendances to authenticated;
 grant select on public.agenda_attendances to anon;
 
 -- 5. Policies
@@ -31,6 +31,14 @@ drop policy if exists "Allow user insert own attendance" on public.agenda_attend
 create policy "Allow user insert own attendance"
   on public.agenda_attendances for insert
   to authenticated
+  with check (auth.uid() = user_id);
+
+-- Authenticated users can update their own attendance (needed for upsert)
+drop policy if exists "Allow user update own attendance" on public.agenda_attendances;
+create policy "Allow user update own attendance"
+  on public.agenda_attendances for update
+  to authenticated
+  using (auth.uid() = user_id)
   with check (auth.uid() = user_id);
 
 -- Authenticated users can delete (cancel) their own attendance

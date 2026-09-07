@@ -22,12 +22,9 @@ export default function DashboardMetrics() {
           <div className="flex size-10 items-center justify-center rounded-full bg-amber-100 text-amber-500">
             <ConstructionIcon className="size-6" />
           </div>
-          <div>
-            <p className="text-sm font-semibold text-zinc-700">Segera Hadir</p>
-            <span className="rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold tracking-widest text-amber-600 uppercase">
-              Coming Soon
-            </span>
-          </div>
+          <span className="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold tracking-widest text-amber-600 uppercase">
+            Coming Soon
+          </span>
         </CardContent>
       </Card>
     </div>
