@@ -13,9 +13,9 @@ create table if not exists public.park_agendas (
   description text,
   status text default 'UPCOMING' not null check (status in ('UPCOMING', 'COMPLETED')),
   created_by uuid references auth.users(id) on delete set null,
-  created_at timestamp with time zone default timezone('utc'::text, now()) not null,
-  updated_at timestamp with time zone default timezone('utc'::text, now()) not null,
-  deleted_at timestamp with time zone default null
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  deleted_at timestamptz
 );
 
 -- 2. Create indexes for high-speed date range, status, and soft delete lookups

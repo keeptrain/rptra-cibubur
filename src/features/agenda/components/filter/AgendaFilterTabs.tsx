@@ -1,52 +1,53 @@
 import { Button } from "@/components/ui/button";
-import { CalendarIcon } from "lucide-react";
+import {
+  CalendarIcon,
+  CheckCheckIcon,
+  ClipboardClockIcon,
+  LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
-import type { ProtectedAgendaTab } from "../../params/protectedAgendaParams";
+import type { ProtectedAgendaSearch } from "../../params/protectedAgendaParams";
+import { cn } from "@/lib/utils";
 
 const BASE_TABS: Array<{
   key: "all" | "upcoming" | "completed";
+  icon: LucideIcon;
   label: string;
   count: number;
 }> = [
-  { key: "all", label: "Total Agenda", count: 10 },
-  { key: "upcoming", label: "Akan datang", count: 10 },
-  { key: "completed", label: "Selesai", count: 10 },
+  { key: "all", icon: CalendarIcon, label: "Total Agenda", count: 10 },
+  {
+    key: "upcoming",
+    icon: ClipboardClockIcon,
+    label: "Akan datang",
+    count: 10,
+  },
+  { key: "completed", icon: CheckCheckIcon, label: "Selesai", count: 10 },
 ] as const;
+
+function hrefFor(tab: string, searchParams: ProtectedAgendaSearch) {
+  const params = new URLSearchParams();
+  params.set("tab", tab);
+  if (searchParams.q) params.set("q", searchParams.q);
+  if (searchParams.month) params.set("month", searchParams.month);
+  if (searchParams.year) params.set("year", searchParams.year);
+  return `/protected-agenda?${params.toString()}`;
+}
 
 interface AgendaFilterTabsProps {
   isAdmin: boolean;
-  searchParams: {
-    tab?: ProtectedAgendaTab;
-    month?: string;
-    year?: string;
-  };
+  searchParams: ProtectedAgendaSearch;
 }
 
 export default function AgendaFilterTabs({
   isAdmin,
   searchParams,
 }: AgendaFilterTabsProps) {
-  const { tab, month, year } = searchParams;
-  const currentTab = tab || "all";
-
-  const tabs = [
-    ...BASE_TABS,
-    ...(isAdmin
-      ? [{ key: "pending" as const, label: "Menunggu persetujuan", count: 10 }]
-      : [{ key: "followed" as const, label: "Diikuti", count: 10 }]),
-  ];
-
-  const hrefFor = (tab: string) => {
-    const params = new URLSearchParams();
-    params.set("tab", tab);
-    if (month) params.set("month", month);
-    if (year) params.set("year", year);
-    return `/protected-agenda?${params.toString()}`;
-  };
+  const { tab: currentTab } = searchParams;
 
   return (
     <>
-      {tabs.map((t) => {
+      {BASE_TABS.map((t) => {
         const isActive = currentTab === t.key;
         return (
           <Button
@@ -56,13 +57,33 @@ export default function AgendaFilterTabs({
             asChild
           >
             <Link
-              href={hrefFor(t.key)}
-              aria-current={isActive ? "page" : undefined}
+              href={hrefFor(t.key, searchParams)}
+              prefetch={true}
+              scroll={false}
             >
-              <CalendarIcon className="mr-4 size-6" />
+              <t.icon
+                className={cn(
+                  "mr-4 size-6",
+                  !isActive && "text-muted-foreground",
+                )}
+              />
               <div className="flex flex-col items-start">
-                <span className="font-base text-xl">{t.count}</span>
-                <span className="text-sm">{t.label}</span>
+                <span
+                  className={cn(
+                    "font-base text-xl",
+                    !isActive && "text-muted-foreground",
+                  )}
+                >
+                  {t.count}
+                </span>
+                <span
+                  className={cn(
+                    "text-sm",
+                    !isActive && "text-muted-foreground",
+                  )}
+                >
+                  {t.label}
+                </span>
               </div>
             </Link>
           </Button>

@@ -25,7 +25,7 @@ export default function MenuSection({ isAdmin, userEmail }: MenuSectionProps) {
     {
       title: "Agenda Kegiatan Warga",
       description: "Jadwal & kalender kegiatan publik RPTRA",
-      href: "/manajemen-agenda",
+      href: `${isAdmin ? "/manajemen-agenda" : "/protected-agenda"}`,
       icon: CalendarDays,
       iconBg: "bg-sky-50 text-sky-600 border border-sky-200/60",
     },
