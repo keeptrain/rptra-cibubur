@@ -1,22 +1,25 @@
 {
   "format_on_save": "on",
-  "formatter": "prettier",
+  "formatter": { "language_server": { "name": "oxfmt" } },
   "languages": {
     "TypeScript": {
-      "formatter": "prettier",
-      "format_on_save": "on"
+      "tab_size": 2,
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "language_servers": ["vtsls", "oxlint", "oxfmt"]
     },
     "JavaScript": {
-      "formatter": "prettier",
-      "format_on_save": "on"
-    },
-    "JSON": {
-      "formatter": "prettier",
-      "format_on_save": "on"
+      "tab_size": 2,
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "language_servers": ["vtsls", "oxlint", "oxfmt"]
     },
     "TSX": {
-      "formatter": "prettier",
-      "format_on_save": "on"
+      "tab_size": 2,
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "language_servers": ["vtsls", "oxlint", "oxfmt", "tailwindcss-language-server"]
+    },
+    "JSON": {
+      "formatter": { "language_server": { "name": "oxfmt" } },
+      "language_servers": ["json-language-server"]
     }
   }
 }
