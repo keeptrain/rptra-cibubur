@@ -36,12 +36,18 @@ interface AgendaFilterSearchAndSelectorsProps {
 export default function AgendaFilterSearchAndSelectors({
   searchParams,
 }: AgendaFilterSearchAndSelectorsProps) {
-  const { q: defaultQ, month: defaultMonth, year: defaultYear } = searchParams;
+  const {
+    q: defaultQ,
+    month: defaultMonth,
+    year: defaultYear,
+    page: defaultPage,
+  } = searchParams;
   const [filters, setFilters] = useQueryStates(
     {
       q: parseAsString.withDefault(defaultQ),
       month: parseAsString.withDefault(defaultMonth),
       year: parseAsString.withDefault(defaultYear),
+      page: parseAsString.withDefault(defaultPage),
     },
     { shallow: false },
   );
@@ -53,7 +59,9 @@ export default function AgendaFilterSearchAndSelectors({
           <InputGroupInput
             placeholder="Search..."
             defaultValue={filters.q}
-            onChange={(e) => setFilters({ q: e.target.value || null })}
+            onChange={(e) =>
+              setFilters({ q: e.target.value || null, page: null })
+            }
           />
           <InputGroupAddon>
             <SearchIcon />
@@ -64,7 +72,10 @@ export default function AgendaFilterSearchAndSelectors({
       <div className="flex items-center gap-2">
         <NativeSelect
           value={filters.month ?? ""}
-          onChange={(e) => setFilters({ month: e.target.value || null })}
+          onChange={(e) =>
+            setFilters({ month: e.target.value || null, page: null })
+          }
+          aria-label="Filter bulan"
         >
           <NativeSelectOption value="">Semua Bulan</NativeSelectOption>
           {MONTHS.map((m) => (
@@ -76,7 +87,10 @@ export default function AgendaFilterSearchAndSelectors({
 
         <NativeSelect
           value={filters.year ?? ""}
-          onChange={(e) => setFilters({ year: e.target.value || null })}
+          onChange={(e) =>
+            setFilters({ year: e.target.value || null, page: null })
+          }
+          aria-label="Filter tahun"
         >
           <NativeSelectOption value="">Semua Tahun</NativeSelectOption>
           <NativeSelectOption value="2026">2026</NativeSelectOption>

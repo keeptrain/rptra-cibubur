@@ -1,1 +1,1 @@
-export { default } from "@/features/agenda/CreateAgendaPage";
+export { default } from "@/features/agenda/pages/CreateAgendaPage";

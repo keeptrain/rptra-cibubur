@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import PageHeader from "@/components/shared/PageHeader";
-import DetailAgendaSkeleton from "./components/skeleton/DetailAgendaSkeleton";
-import { AgendaDetailContent } from "./components/shared/DetailAgendaContent";
-import DetailAgendaActions from "./components/DetailAgendaActions";
-import AttendeesSection from "./components/management/AttendeesSection";
+import DetailAgendaSkeleton from "../components/skeleton/DetailAgendaSkeleton";
+import { AgendaDetailContent } from "../components/shared/DetailAgendaContent";
+import DetailAgendaActions from "../components/DetailAgendaActions";
+import AttendeesSection from "../components/management/AttendeesSection";
 
 interface DetailAgendaPageProps {
   params: Promise<{ id?: string }>;

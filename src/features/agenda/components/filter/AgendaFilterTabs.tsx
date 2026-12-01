@@ -13,19 +13,23 @@ const BASE_TABS: Array<{
   key: "all" | "upcoming" | "completed";
   icon: LucideIcon;
   label: string;
-  count: number;
 }> = [
-  { key: "all", icon: CalendarIcon, label: "Total Agenda", count: 10 },
-  {
-    key: "upcoming",
-    icon: ClipboardClockIcon,
-    label: "Akan datang",
-    count: 10,
-  },
-  { key: "completed", icon: CheckCheckIcon, label: "Selesai", count: 10 },
+  { key: "all", icon: CalendarIcon, label: "Total Agenda" },
+  { key: "upcoming", icon: ClipboardClockIcon, label: "Akan datang" },
+  { key: "completed", icon: CheckCheckIcon, label: "Selesai" },
 ] as const;
 
-function hrefFor(tab: string, searchParams: ProtectedAgendaSearch) {
+export interface AgendaTabCounts {
+  all: number;
+  upcoming: number;
+  completed: number;
+  pending: number;
+}
+
+export function buildProtectedAgendaHref(
+  tab: string,
+  searchParams: Pick<ProtectedAgendaSearch, "q" | "month" | "year">,
+) {
   const params = new URLSearchParams();
   params.set("tab", tab);
   if (searchParams.q) params.set("q", searchParams.q);
@@ -37,17 +41,32 @@ function hrefFor(tab: string, searchParams: ProtectedAgendaSearch) {
 interface AgendaFilterTabsProps {
   isAdmin: boolean;
   searchParams: ProtectedAgendaSearch;
+  counts: AgendaTabCounts;
 }
 
 export default function AgendaFilterTabs({
   isAdmin,
   searchParams,
+  counts,
 }: AgendaFilterTabsProps) {
   const { tab: currentTab } = searchParams;
+  const tabs = [
+    ...BASE_TABS,
+    // Tab "Diikuti" dinonaktifkan sementara (butuh data attending).
+    ...(isAdmin
+      ? [
+          {
+            key: "pending" as const,
+            icon: ClipboardClockIcon,
+            label: "Menunggu persetujuan",
+          },
+        ]
+      : []),
+  ];
 
   return (
     <>
-      {BASE_TABS.map((t) => {
+      {tabs.map((t) => {
         const isActive = currentTab === t.key;
         return (
           <Button
@@ -57,9 +76,10 @@ export default function AgendaFilterTabs({
             asChild
           >
             <Link
-              href={hrefFor(t.key, searchParams)}
+              href={buildProtectedAgendaHref(t.key, searchParams)}
               prefetch={true}
               scroll={false}
+              aria-current={isActive ? "page" : undefined}
             >
               <t.icon
                 className={cn(
@@ -74,7 +94,7 @@ export default function AgendaFilterTabs({
                     !isActive && "text-muted-foreground",
                   )}
                 >
-                  {t.count}
+                  {counts[t.key] ?? 0}
                 </span>
                 <span
                   className={cn(

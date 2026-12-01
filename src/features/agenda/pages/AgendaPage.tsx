@@ -1,11 +1,11 @@
 import { Suspense } from "react";
 import Image from "next/image";
 import MainContainer from "@/components/container/MainContainer";
-import FilterUpcomingEventCard from "./components/public/FilterUpcomingEventCard";
-import EventCard from "./components/public/EventCard";
-import { getPublicAgendas } from "./api/getPublicAgendas";
-import EventCardSkeleton from "./components/skeleton/EventCardSkeleton";
-import { AgendaItem as PublicAgendaItem } from "./constants/agendas";
+import FilterUpcomingEventCard from "../components/public/FilterUpcomingEventCard";
+import EventCard from "../components/public/EventCard";
+import { getPublicAgendas } from "../api/getPublicAgendas";
+import EventCardSkeleton from "../components/skeleton/EventCardSkeleton";
+import { AgendaItem as PublicAgendaItem } from "../constants/agendas";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 

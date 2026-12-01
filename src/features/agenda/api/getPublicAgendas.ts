@@ -1,5 +1,5 @@
 import { createClient } from "@/lib/supabase/client";
-import { getAgendaQuery } from "./getAgenda";
+import { getAgendaQuery } from "../services/getAgendaServices";
 import { AgendaItem as PublicAgendaItem } from "../constants/agendas";
 import {
   getCurrentWibDateDetails,

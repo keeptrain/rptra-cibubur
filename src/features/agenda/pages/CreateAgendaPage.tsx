@@ -12,7 +12,7 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import Link from "next/link";
-import { createAgendaAction, ActionResult } from "./actions/createAgendaAction";
+import { createAgendaAction, ActionResult } from "../actions/createAgendaAction";
 
 export default function CreateAgendaPage() {
   const [state, formAction, isPending] = useActionState<
