@@ -11,16 +11,16 @@ export default async function LandingNavbar() {
   const isLoggedIn = !!user;
 
   return (
-    <header className="sticky top-0 z-15 bg-white">
+    <header className="sticky top-0 z-100 bg-white">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-20 items-center justify-between">
+        <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/">
             <RptraIcon />
           </Link>
 
           {/* Desktop Navigation Links (Server Rendered Next.js Links) */}
-          <nav className="hidden items-center gap-2 rounded-xl border p-1 md:flex">
+          <nav className="hidden items-center gap-2 rounded-xl border md:flex">
             <SharedNavigations />
           </nav>
 
@@ -59,7 +59,7 @@ export function LoginOrDashboardButton({ isLoggedIn }: { isLoggedIn: boolean }) 
     </Button>
   ) : (
     <Button asChild size="lg" className="w-full md:w-fit">
-      <Link href="/login">Login</Link>
+      <Link href="/login">Masuk</Link>
     </Button>
   );
 }
