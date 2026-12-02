@@ -1,7 +1,11 @@
 import { getLiveStatus } from "../../api/getLiveStatus";
 
-export default async function ParkLiveStatus() {
-  const { isOpen, operatingHours, closeNotice } = await getLiveStatus();
+export default async function ParkLiveStatus({
+  status,
+}: {
+  status: Awaited<ReturnType<typeof getLiveStatus>>;
+}) {
+  const { isOpen, operatingHours, closeNotice } = status;
 
   return (
     <div className="w-full border-t border-emerald-200/70 bg-white/90">
@@ -14,7 +18,7 @@ export default async function ParkLiveStatus() {
             )}
             <span
               className={`relative inline-flex size-2.5 rounded-full ${
-                isOpen ? "bg-emerald-500" : "bg-rose-500"
+                isOpen ? "bg-emerald-500" : "bg-muted-foreground"
               }`}
             />
           </span>

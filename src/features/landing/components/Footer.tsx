@@ -1,7 +1,7 @@
 import { ArrowUpRight, Phone, Mail } from "lucide-react";
 import Image from "next/image";
 
-export default function LandingFooter() {
+export default function Footer() {
   return (
     <footer className="bg-black p-6 text-emerald-100/90">
       <div className="mx-auto max-w-7xl sm:px-4 lg:px-8">

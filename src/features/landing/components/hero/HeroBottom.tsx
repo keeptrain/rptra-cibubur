@@ -87,11 +87,14 @@ function KegiatanTerakhir({ agenda }: { agenda: HeroAgenda | null }) {
 }
 
 interface HeroBottomProps {
-  nearest: HeroAgenda | null;
-  latest: HeroAgenda | null;
+  activity: {
+    nearest: HeroAgenda | null;
+    latest: HeroAgenda | null;
+  };
 }
 
-export default function HeroBottom({ nearest, latest }: HeroBottomProps) {
+export default function HeroBottom({ activity }: HeroBottomProps) {
+  const { nearest, latest } = activity;
   return (
     <div className="grid shrink-0 grid-cols-1 divide-y divide-emerald-100 border-t border-emerald-200/70 bg-white md:grid-cols-3 md:divide-x md:divide-y-0">
       {/* Agenda Terdekat */}
