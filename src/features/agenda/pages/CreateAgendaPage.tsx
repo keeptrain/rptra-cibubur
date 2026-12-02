@@ -2,23 +2,15 @@
 
 import { useActionState } from "react";
 import PageHeader from "@/components/shared/PageHeader";
-import {
-  Calendar,
-  Clock,
-  MapPin,
-  User,
-  FileText,
-  CheckCircle2,
-  AlertTriangle,
-} from "lucide-react";
+import { Calendar, Clock, MapPin, User, FileText, CheckCircle2, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { createAgendaAction, ActionResult } from "../actions/createAgendaAction";
 
 export default function CreateAgendaPage() {
-  const [state, formAction, isPending] = useActionState<
-    ActionResult | null,
-    FormData
-  >(createAgendaAction, null);
+  const [state, formAction, isPending] = useActionState<ActionResult | null, FormData>(
+    createAgendaAction,
+    null,
+  );
 
   const isSuccess = state?.success === true;
   const errorList = state?.errors || [];
@@ -38,9 +30,7 @@ export default function CreateAgendaPage() {
           <div className="mb-5 flex items-center justify-between border border-emerald-200 bg-emerald-50 p-4 text-xs font-semibold text-emerald-800">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
-              <span>
-                {state?.message || "Agenda kegiatan baru berhasil disimpan!"}
-              </span>
+              <span>{state?.message || "Agenda kegiatan baru berhasil disimpan!"}</span>
             </div>
             <Link
               href="/manajemen-agenda"
@@ -68,10 +58,7 @@ export default function CreateAgendaPage() {
           </div>
         ) : null}
 
-        <form
-          action={formAction}
-          className="space-y-5 border border-zinc-200 bg-white p-4"
-        >
+        <form action={formAction} className="space-y-5 border border-zinc-200 bg-white p-4">
           {/* TITLE */}
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-700">

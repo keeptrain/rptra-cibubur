@@ -72,9 +72,7 @@ export default function AgendaListSection({
 
   const [searchQuery, setSearchQuery] = useQueryState(
     "q",
-    parseAsString
-      .withDefault("")
-      .withOptions({ throttleMs: 300, shallow: false }),
+    parseAsString.withDefault("").withOptions({ throttleMs: 300, shallow: false }),
   );
 
   const handleParamChange = <T,>(setter: (val: T) => void, val: T) => {
@@ -133,9 +131,7 @@ export default function AgendaListSection({
             <Calendar className="size-3.5 shrink-0 text-slate-400" />
             <select
               value={selectedMonth}
-              onChange={(e) =>
-                handleParamChange(setSelectedMonth, e.target.value)
-              }
+              onChange={(e) => handleParamChange(setSelectedMonth, e.target.value)}
               className="cursor-pointer bg-transparent font-bold outline-none"
             >
               <option value="01">Januari</option>
@@ -157,9 +153,7 @@ export default function AgendaListSection({
           <div className="flex items-center gap-1.5 border border-slate-200 bg-slate-50/80 px-2.5 py-2 text-xs font-semibold">
             <select
               value={selectedYear}
-              onChange={(e) =>
-                handleParamChange(setSelectedYear, e.target.value)
-              }
+              onChange={(e) => handleParamChange(setSelectedYear, e.target.value)}
               className="cursor-pointer bg-transparent font-bold outline-none"
             >
               <option value="2025">2025</option>

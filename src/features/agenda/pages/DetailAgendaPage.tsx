@@ -9,9 +9,7 @@ interface DetailAgendaPageProps {
   params: Promise<{ id?: string }>;
 }
 
-export default async function DetailAgendaPage({
-  params,
-}: DetailAgendaPageProps) {
+export default async function DetailAgendaPage({ params }: DetailAgendaPageProps) {
   const { id } = await params;
   const targetId = id || "";
 

@@ -67,9 +67,7 @@ describe("Agenda Server Actions Unit Tests", () => {
       const result = await createAgendaAction(null, formData);
 
       expect(result.success).toBe(false);
-      expect(result.errors).toContain(
-        "Sesi otentikasi telah berakhir. Silakan login kembali."
-      );
+      expect(result.errors).toContain("Sesi otentikasi telah berakhir. Silakan login kembali.");
     });
 
     it("should reject action if non-admin user attempts mutation via app_metadata check", async () => {
@@ -94,9 +92,7 @@ describe("Agenda Server Actions Unit Tests", () => {
       const result = await createAgendaAction(null, formData);
 
       expect(result.success).toBe(false);
-      expect(result.errors).toContain(
-        "Akses ditolak. Anda tidak memiliki wewenang administrator."
-      );
+      expect(result.errors).toContain("Akses ditolak. Anda tidak memiliki wewenang administrator.");
     });
 
     it("should reject delete action if ID is invalid", async () => {

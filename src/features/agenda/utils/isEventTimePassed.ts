@@ -2,10 +2,7 @@
  * Evaluates whether an event date and end time has passed current WIB time.
  * Executed dynamically on server outside unstable_cache to ensure 100% fresh calculations.
  */
-export function isEventTimePassed(
-  eventDateStr: string,
-  endTimeStr: string,
-): boolean {
+export function isEventTimePassed(eventDateStr: string, endTimeStr: string): boolean {
   const now = new Date();
   const wibFormatter = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Jakarta",
@@ -25,8 +22,7 @@ export function isEventTimePassed(
 
   const todayWibStr = `${partMap.year}-${partMap.month}-${partMap.day}`;
   const nowWibMinutes =
-    parseInt(partMap.hour || "0", 10) * 60 +
-    parseInt(partMap.minute || "0", 10);
+    parseInt(partMap.hour || "0", 10) * 60 + parseInt(partMap.minute || "0", 10);
 
   if (eventDateStr < todayWibStr) return true;
   if (eventDateStr > todayWibStr) return false;

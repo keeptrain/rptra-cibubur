@@ -11,12 +11,9 @@ interface ManagementAgendaPageProps {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export default async function ManagementAgendaPage({
-  searchParams,
-}: ManagementAgendaPageProps) {
+export default async function ManagementAgendaPage({ searchParams }: ManagementAgendaPageProps) {
   const parsedParams = await agendaSearchParamsCache.parse(searchParams);
-  const { agendas, metrics, currentMonth, currentYear } =
-    await getManagementAgenda(parsedParams);
+  const { agendas, metrics, currentMonth, currentYear } = await getManagementAgenda(parsedParams);
 
   return (
     <main className="flex-1">
@@ -33,9 +30,7 @@ export default async function ManagementAgendaPage({
             {/* TOP HEADER ROW: TITLE ON LEFT, CREATE BUTTON ON RIGHT */}
             <div className="flex flex-col gap-3 border-b border-slate-100 pb-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <h3 className="text-sm font-bold">
-                  Daftar Agenda Kegiatan RPTRA
-                </h3>
+                <h3 className="text-sm font-bold">Daftar Agenda Kegiatan RPTRA</h3>
                 <p className="text-xs font-medium">
                   Kelola status keterlaksanaan dan rincian agenda publik
                 </p>

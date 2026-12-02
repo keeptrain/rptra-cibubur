@@ -20,8 +20,7 @@ export async function getTurnstileFormData(
   formData: FormData,
 ): Promise<{ token: string | null; ip: string | null }> {
   const token = formData.get("cf-turnstile-response") as string | null;
-  const ip =
-    (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
   return { token, ip };
 }
 
@@ -56,19 +55,16 @@ export async function verifyTurnstile({
     "error-codes"?: string[];
   };
   try {
-    const res = await fetch(
-      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        signal: AbortSignal.timeout(10_000),
-        body: new URLSearchParams({
-          secret,
-          response: token,
-          ...(remoteIp ? { remoteip: remoteIp } : {}),
-        }),
-      },
-    );
+    const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      signal: AbortSignal.timeout(10_000),
+      body: new URLSearchParams({
+        secret,
+        response: token,
+        ...(remoteIp ? { remoteip: remoteIp } : {}),
+      }),
+    });
     if (!res.ok) throw new Error(`siteverify ${res.status}`);
     result = await res.json();
   } catch {

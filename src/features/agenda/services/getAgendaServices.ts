@@ -33,15 +33,8 @@ export interface AgendaMetrics {
  * Core cached data fetching function for active agendas.
  * Accepts injected SupabaseClient instance and wibDate.
  */
-export function getAgendaQuery(
-  supabase: SupabaseClient,
-  wibDate: WibDateDetails,
-) {
-  const {
-    fullDate: serverWibToday,
-    month: currentMonth,
-    year: currentYear,
-  } = wibDate;
+export function getAgendaQuery(supabase: SupabaseClient, wibDate: WibDateDetails) {
+  const { fullDate: serverWibToday, month: currentMonth, year: currentYear } = wibDate;
 
   return unstable_cache(
     async (): Promise<AgendaData> => {
@@ -113,20 +106,14 @@ export function computeAgendaMetrics(
   });
 
   const totalThisMonth = monthYearAgendas.length;
-  const upcomingCount = monthYearAgendas.filter(
-    (a) => a.status === "UPCOMING",
-  ).length;
-  const completedCount = monthYearAgendas.filter(
-    (a) => a.status === "COMPLETED",
-  ).length;
+  const upcomingCount = monthYearAgendas.filter((a) => a.status === "UPCOMING").length;
+  const completedCount = monthYearAgendas.filter((a) => a.status === "COMPLETED").length;
 
   const pendingCount =
     overridePendingCount !== undefined
       ? overridePendingCount
       : monthYearAgendas.filter(
-          (a) =>
-            a.status === "UPCOMING" &&
-            isEventTimePassed(a.eventDate, a.endTime),
+          (a) => a.status === "UPCOMING" && isEventTimePassed(a.eventDate, a.endTime),
         ).length;
 
   return {
@@ -191,14 +178,10 @@ function applyCommonFilters(query: any, { q, month, year }: CommonFilters) {
     query = query.gte("event_date", `${y}-${month}-01`);
     query = query.lt("event_date", `${y}-${month}-32`);
   } else if (year) {
-    query = query
-      .gte("event_date", `${year}-01-01`)
-      .lt("event_date", `${Number(year) + 1}-01-01`);
+    query = query.gte("event_date", `${year}-01-01`).lt("event_date", `${Number(year) + 1}-01-01`);
   }
   if (q) {
-    query = query.or(
-      `title.ilike.%${q}%,location.ilike.%${q}%,organizer.ilike.%${q}%`,
-    );
+    query = query.or(`title.ilike.%${q}%,location.ilike.%${q}%,organizer.ilike.%${q}%`);
   }
   return query;
 }
@@ -232,10 +215,7 @@ export async function getProtectedAgendasService(
 
   const baseItems = () =>
     applyCommonFilters(
-      supabase
-        .from("park_agendas")
-        .select(SELECT_FIELDS)
-        .is("deleted_at", null),
+      supabase.from("park_agendas").select(SELECT_FIELDS).is("deleted_at", null),
       filters,
     );
 
@@ -261,9 +241,9 @@ export async function getProtectedAgendasService(
     .lte("event_date", wibToday)
     .order("event_date", { ascending: false })
     .limit(200);
-  const pendingAll = (
-    (pendingCandidates ?? []) as ProtectedAgendaItem[]
-  ).filter((a) => isEventTimePassed(a.eventDate, a.endTime));
+  const pendingAll = ((pendingCandidates ?? []) as ProtectedAgendaItem[]).filter((a) =>
+    isEventTimePassed(a.eventDate, a.endTime),
+  );
 
   const counts: ProtectedAgendaCounts = {
     all: allCount,

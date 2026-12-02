@@ -3,10 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
 import { updateTag } from "next/cache";
-import {
-  CreateOverrideInput,
-  validateOverrideInput,
-} from "../utils/validateOverrideInput";
+import { CreateOverrideInput, validateOverrideInput } from "../utils/validateOverrideInput";
 export type { CreateOverrideInput };
 
 export async function createOverrideLogAction(input: CreateOverrideInput) {
@@ -43,18 +40,14 @@ export async function createOverrideLogAction(input: CreateOverrideInput) {
       };
     }
 
-    const { error: insertError } = await supabase
-      .from("park_operation_logs")
-      .insert({
-        override_date: input.overrideDate,
-        status: input.status,
-        custom_open_time:
-          input.status === "MODIFIED" ? input.customOpenTime : null,
-        custom_close_time:
-          input.status === "MODIFIED" ? input.customCloseTime : null,
-        reason_notice: input.reasonNotice?.trim() || null,
-        admin_id: user.id,
-      });
+    const { error: insertError } = await supabase.from("park_operation_logs").insert({
+      override_date: input.overrideDate,
+      status: input.status,
+      custom_open_time: input.status === "MODIFIED" ? input.customOpenTime : null,
+      custom_close_time: input.status === "MODIFIED" ? input.customCloseTime : null,
+      reason_notice: input.reasonNotice?.trim() || null,
+      admin_id: user.id,
+    });
 
     if (insertError) {
       return {
@@ -73,8 +66,7 @@ export async function createOverrideLogAction(input: CreateOverrideInput) {
       message: "Override jadwal operasional berhasil disimpan!",
     };
   } catch (err: unknown) {
-    const msg =
-      err instanceof Error ? err.message : "Terjadi kesalahan sistem.";
+    const msg = err instanceof Error ? err.message : "Terjadi kesalahan sistem.";
     return { success: false, message: msg };
   }
 }

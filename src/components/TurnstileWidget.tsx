@@ -8,10 +8,7 @@ const SITEKEY = "0x4AAAAAAEkT-ke7pGUNqUSw";
 declare global {
   interface Window {
     turnstile?: {
-      render: (
-        el: string | HTMLElement,
-        opts: Record<string, unknown>,
-      ) => string;
+      render: (el: string | HTMLElement, opts: Record<string, unknown>) => string;
       reset: (id?: string) => void;
       remove: (id?: string) => void;
       getResponse: (id?: string) => string;
@@ -38,8 +35,7 @@ export default function TurnstileWidget({
     let iv: NodeJS.Timeout | null = null;
 
     const render = () => {
-      if (!containerRef.current || !window.turnstile || widgetIdRef.current)
-        return;
+      if (!containerRef.current || !window.turnstile || widgetIdRef.current) return;
       try {
         widgetIdRef.current = window.turnstile.render(containerRef.current, {
           sitekey: SITEKEY,
@@ -76,8 +72,7 @@ export default function TurnstileWidget({
   }, [action, hidden]);
 
   useEffect(() => {
-    if (resetKey === undefined || !widgetIdRef.current || !window.turnstile)
-      return;
+    if (resetKey === undefined || !widgetIdRef.current || !window.turnstile) return;
     try {
       window.turnstile.reset(widgetIdRef.current);
     } catch {}
@@ -85,11 +80,7 @@ export default function TurnstileWidget({
 
   return (
     <>
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-        async
-        defer
-      />
+      <Script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
       <div ref={containerRef} className="w-full" />
     </>
   );

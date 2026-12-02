@@ -79,25 +79,17 @@ export async function verifyOtpAction(_prevState: unknown, formData: FormData) {
     return {
       success: false,
       error:
-        err instanceof Error
-          ? err.message
-          : "Gagal memverifikasi kode OTP. Silakan coba lagi.",
+        err instanceof Error ? err.message : "Gagal memverifikasi kode OTP. Silakan coba lagi.",
     };
   }
 }
 
 const SendOtpSchema = v.object({
   email: EmailSchema,
-  mode: v.enum(
-    { send: "send", resend: "resend" },
-    "Mode harus 'send' atau 'resend'.",
-  ),
+  mode: v.enum({ send: "send", resend: "resend" }, "Mode harus 'send' atau 'resend'."),
 });
 
-export async function sendOtpAction(
-  _prevState: unknown,
-  formData: FormData,
-) {
+export async function sendOtpAction(_prevState: unknown, formData: FormData) {
   // 1. Validation step
   const validationResult = v.safeParse(SendOtpSchema, {
     email: formData.get("email"),
@@ -129,8 +121,7 @@ export async function sendOtpAction(
   }
 
   try {
-    const cookieStore =
-      validEmail === "admin@gmail.com" ? await cookies() : null;
+    const cookieStore = validEmail === "admin@gmail.com" ? await cookies() : null;
 
     const result = await sendingOtp(validEmail, cookieStore);
 

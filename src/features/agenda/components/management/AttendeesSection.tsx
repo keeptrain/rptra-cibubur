@@ -6,9 +6,7 @@ interface AttendeesModalProps {
   agendaId: string;
 }
 
-export default async function AttendeesSection({
-  agendaId,
-}: AttendeesModalProps) {
+export default async function AttendeesSection({ agendaId }: AttendeesModalProps) {
   const cookieStore = await cookies();
   let attendees: Array<{
     id: string;
@@ -38,10 +36,7 @@ export default async function AttendeesSection({
       ) : (
         <div className="max-h-48 divide-y divide-slate-200/60 overflow-y-auto">
           {attendees.map((attendee, idx) => (
-            <div
-              key={attendee.id}
-              className="flex items-center justify-between py-2 text-xs"
-            >
+            <div key={attendee.id} className="flex items-center justify-between py-2 text-xs">
               <span className="flex items-center gap-1.5 font-medium text-slate-700">
                 <span className="text-slate-400">{idx + 1}.</span>
                 <Mail className="size-3 text-slate-400" />

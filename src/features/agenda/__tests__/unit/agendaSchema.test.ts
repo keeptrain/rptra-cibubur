@@ -1,8 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  validateAgendaInput,
-  validateAgendaUpdateInput,
-} from "../../schemas/agendaSchema";
+import { validateAgendaInput, validateAgendaUpdateInput } from "../../schemas/agendaSchema";
 
 describe("Agenda Schema Validation Tests (Valibot)", () => {
   describe("Bad Path Scenarios", () => {
@@ -34,9 +31,7 @@ describe("Agenda Schema Validation Tests (Valibot)", () => {
 
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.errors).toContain(
-          "Format tanggal tidak valid (harus YYYY-MM-DD)."
-        );
+        expect(result.errors).toContain("Format tanggal tidak valid (harus YYYY-MM-DD).");
       }
     });
 
@@ -52,9 +47,7 @@ describe("Agenda Schema Validation Tests (Valibot)", () => {
 
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.errors).toContain(
-          "Format jam mulai tidak valid (contoh: 08:00)."
-        );
+        expect(result.errors).toContain("Format jam mulai tidak valid (contoh: 08:00).");
       }
     });
 
@@ -70,9 +63,7 @@ describe("Agenda Schema Validation Tests (Valibot)", () => {
 
       expect(result.success).toBe(false);
       if (!result.success) {
-        expect(result.errors).toContain(
-          "Jam selesai kegiatan harus lebih akhir dari jam mulai."
-        );
+        expect(result.errors).toContain("Jam selesai kegiatan harus lebih akhir dari jam mulai.");
       }
     });
 

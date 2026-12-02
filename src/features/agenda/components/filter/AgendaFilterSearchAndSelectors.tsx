@@ -1,15 +1,8 @@
 "use client";
 
 import { useQueryStates, parseAsString } from "nuqs";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { SearchIcon } from "lucide-react";
 
 const MONTHS = [
@@ -36,12 +29,7 @@ interface AgendaFilterSearchAndSelectorsProps {
 export default function AgendaFilterSearchAndSelectors({
   searchParams,
 }: AgendaFilterSearchAndSelectorsProps) {
-  const {
-    q: defaultQ,
-    month: defaultMonth,
-    year: defaultYear,
-    page: defaultPage,
-  } = searchParams;
+  const { q: defaultQ, month: defaultMonth, year: defaultYear, page: defaultPage } = searchParams;
   const [filters, setFilters] = useQueryStates(
     {
       q: parseAsString.withDefault(defaultQ),
@@ -59,9 +47,7 @@ export default function AgendaFilterSearchAndSelectors({
           <InputGroupInput
             placeholder="Search..."
             defaultValue={filters.q}
-            onChange={(e) =>
-              setFilters({ q: e.target.value || null, page: null })
-            }
+            onChange={(e) => setFilters({ q: e.target.value || null, page: null })}
           />
           <InputGroupAddon>
             <SearchIcon />
@@ -72,9 +58,7 @@ export default function AgendaFilterSearchAndSelectors({
       <div className="flex items-center gap-2">
         <NativeSelect
           value={filters.month ?? ""}
-          onChange={(e) =>
-            setFilters({ month: e.target.value || null, page: null })
-          }
+          onChange={(e) => setFilters({ month: e.target.value || null, page: null })}
           aria-label="Filter bulan"
         >
           <NativeSelectOption value="">Semua Bulan</NativeSelectOption>
@@ -87,9 +71,7 @@ export default function AgendaFilterSearchAndSelectors({
 
         <NativeSelect
           value={filters.year ?? ""}
-          onChange={(e) =>
-            setFilters({ year: e.target.value || null, page: null })
-          }
+          onChange={(e) => setFilters({ year: e.target.value || null, page: null })}
           aria-label="Filter tahun"
         >
           <NativeSelectOption value="">Semua Tahun</NativeSelectOption>

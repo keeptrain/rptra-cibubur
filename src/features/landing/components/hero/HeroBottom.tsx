@@ -43,8 +43,8 @@ function AgendaTerdekat({ agenda }: { agenda: HeroAgenda | null }) {
           {agenda.title}
         </h3>
         <p className="text-sm text-white/90">
-          {agenda.formattedDate} • {agenda.startTime} - {agenda.endTime} WIB{" "}
-          <br /> {agenda.location}
+          {agenda.formattedDate} • {agenda.startTime} - {agenda.endTime} WIB <br />{" "}
+          {agenda.location}
         </p>
       </div>
       <div className="pt-3">
@@ -65,19 +65,17 @@ function KegiatanTerakhir({ agenda }: { agenda: HeroAgenda | null }) {
         <h3 className="text-lg font-semibold tracking-wide text-emerald-950 uppercase sm:text-xl">
           Kegiatan Terakhir
         </h3>
-        <span className="pt-1 text-xs text-zinc-400">
-          Belum ada kegiatan selesai
-        </span>
+        <span className="pt-1 text-xs text-zinc-400">Belum ada kegiatan selesai</span>
       </>
     );
   }
   return (
     <>
       <div className="space-y-1">
-        <h3 className="text-primary line-clamp-2 text-sm leading-tight font-semibold sm:text-base">
+        <h3 className="line-clamp-2 text-sm leading-tight font-semibold text-primary sm:text-base">
           {agenda.title}
         </h3>
-        <p className="text-foreground text-sm"> {agenda.formattedDate}</p>
+        <p className="text-sm text-foreground"> {agenda.formattedDate}</p>
       </div>
       <Button asChild variant="link" className="w-fit p-0">
         <Link href={`/agenda/${agenda.id}`}>
@@ -139,17 +137,11 @@ export default function HeroBottom({ nearest, latest }: HeroBottomProps) {
               <h4 className="text-sm font-semibold tracking-tight text-[#0B0E17] uppercase">
                 CIBUBUR PARK
               </h4>
-              <p className="text-xs font-semibold text-neutral-500">
-                ★ 4.6 / 5 Google Maps Rating
-              </p>
+              <p className="text-xs font-semibold text-neutral-500">★ 4.6 / 5 Google Maps Rating</p>
             </div>
 
             <Button asChild variant="ghost">
-              <a
-                href="https://maps.google.com/?q=RPTRA+Cibubur"
-                target="_blank"
-                rel="noreferrer"
-              >
+              <a href="https://maps.google.com/?q=RPTRA+Cibubur" target="_blank" rel="noreferrer">
                 Rute <ArrowUpRightIcon className="size-3.5" />
               </a>
             </Button>

@@ -28,8 +28,7 @@ export default async function ProtectedAgendaPage({
 }: {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const searchParamsParse =
-    await protectedAgendaSearchParamsCache.parse(searchParams);
+  const searchParamsParse = await protectedAgendaSearchParamsCache.parse(searchParams);
   const suspenseKey = JSON.stringify(searchParamsParse);
 
   return (
@@ -50,9 +49,7 @@ export default async function ProtectedAgendaPage({
                 </Suspense>
               </div>
               <div className="mt-6">
-                <AgendaFilterSearchAndSelectors
-                  searchParams={searchParamsParse}
-                />
+                <AgendaFilterSearchAndSelectors searchParams={searchParamsParse} />
               </div>
             </CardTitle>
           </CardHeader>
@@ -67,32 +64,18 @@ export default async function ProtectedAgendaPage({
   );
 }
 
-async function TabsWithCounts({
-  searchParams,
-}: {
-  searchParams: ProtectedAgendaSearch;
-}) {
+async function TabsWithCounts({ searchParams }: { searchParams: ProtectedAgendaSearch }) {
   const { counts } = await getAgendas(searchParams);
-  return (
-    <AgendaFilterTabs
-      isAdmin={false}
-      searchParams={searchParams}
-      counts={counts}
-    />
-  );
+  return <AgendaFilterTabs isAdmin={false} searchParams={searchParams} counts={counts} />;
 }
 
-async function ListAgendas({
-  searchParams,
-}: {
-  searchParams: ProtectedAgendaSearch;
-}) {
+async function ListAgendas({ searchParams }: { searchParams: ProtectedAgendaSearch }) {
   const { items, total, page } = await getAgendas(searchParams);
   const totalPages = Math.max(1, Math.ceil(total / 10));
 
   if (items.length === 0) {
     return (
-      <p className="text-muted-foreground py-10 text-center text-sm">
+      <p className="py-10 text-center text-sm text-muted-foreground">
         Belum ada agenda pada filter ini. Coba ubah pencarian atau filter.
       </p>
     );
@@ -105,17 +88,13 @@ async function ListAgendas({
       ))}
       {totalPages > 1 && (
         <div className="flex items-center justify-between pt-2">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             Hal {page} dari {totalPages}
           </span>
           <div className="flex justify-center gap-2">
             {page > 1 ? (
               <Button variant="outline" asChild>
-                <Link
-                  href={buildPageHref(searchParams, page - 1)}
-                  prefetch={true}
-                  scroll={false}
-                >
+                <Link href={buildPageHref(searchParams, page - 1)} prefetch={true} scroll={false}>
                   Sebelumnya
                 </Link>
               </Button>
@@ -126,11 +105,7 @@ async function ListAgendas({
             )}
             {page < totalPages ? (
               <Button variant="outline" asChild>
-                <Link
-                  href={buildPageHref(searchParams, page + 1)}
-                  prefetch={true}
-                  scroll={false}
-                >
+                <Link href={buildPageHref(searchParams, page + 1)} prefetch={true} scroll={false}>
                   Selanjutnya
                 </Link>
               </Button>

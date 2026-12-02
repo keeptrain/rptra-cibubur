@@ -11,17 +11,10 @@ interface UpdateOperatingHourInput {
   isOpen: boolean;
 }
 
-export async function updateOperatingHoursAction(
-  input: UpdateOperatingHourInput,
-) {
+export async function updateOperatingHoursAction(input: UpdateOperatingHourInput) {
   // Vercel Best Practice: async-cheap-condition-before-await
   // Evaluate cheap synchronous validation before performing async cookies() or DB operations
-  if (
-    input.dayOfWeek < 0 ||
-    input.dayOfWeek > 6 ||
-    !input.openTime ||
-    !input.closeTime
-  ) {
+  if (input.dayOfWeek < 0 || input.dayOfWeek > 6 || !input.openTime || !input.closeTime) {
     return {
       success: false,
       message: "Data input jadwal operasional tidak valid.",
@@ -78,8 +71,7 @@ export async function updateOperatingHoursAction(
 
     return { success: true, message: "Jadwal reguler berhasil diperbarui!" };
   } catch (err: unknown) {
-    const msg =
-      err instanceof Error ? err.message : "Terjadi kesalahan sistem.";
+    const msg = err instanceof Error ? err.message : "Terjadi kesalahan sistem.";
     return { success: false, message: msg };
   }
 }

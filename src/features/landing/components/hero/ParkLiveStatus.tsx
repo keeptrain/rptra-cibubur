@@ -18,7 +18,7 @@ export default async function ParkLiveStatus() {
               }`}
             />
           </span>
-          <span className="text-primary text-sm font-bold tracking-wide sm:text-base">
+          <span className="text-sm font-bold tracking-wide text-primary sm:text-base">
             {isOpen ? "Taman Beroperasi Hari Ini" : "Taman Tutup Hari Ini"}{" "}
             <strong className="font-bold">( {operatingHours} )</strong>
           </span>

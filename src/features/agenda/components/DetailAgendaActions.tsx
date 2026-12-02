@@ -12,10 +12,7 @@ interface DetailAgendaActionsProps {
   status: "UPCOMING" | "COMPLETED";
 }
 
-export default function DetailAgendaActions({
-  id,
-  status,
-}: DetailAgendaActionsProps) {
+export default function DetailAgendaActions({ id, status }: DetailAgendaActionsProps) {
   const [isPending, startTransition] = useTransition();
   const router = useRouter();
 

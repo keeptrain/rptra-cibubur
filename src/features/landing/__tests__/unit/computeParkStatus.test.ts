@@ -1,8 +1,5 @@
 import { describe, it, expect } from "vitest";
-import {
-  parseTimeToMinutes,
-  computeParkStatus,
-} from "../../api/getLiveStatus";
+import { parseTimeToMinutes, computeParkStatus } from "../../api/getLiveStatus";
 
 describe("parseTimeToMinutes", () => {
   it("should return 0 for empty or invalid time string", () => {

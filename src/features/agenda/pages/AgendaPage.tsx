@@ -23,10 +23,7 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
   return (
     <MainContainer>
       {/* FILTER AREA (MONTH TITLE & 7-DAY PILL STRIP FULL WIDTH) */}
-      <FilterUpcomingEventCard
-        next7Days={next7Days}
-        currentMonthName={currentMonthName}
-      />
+      <FilterUpcomingEventCard next7Days={next7Days} currentMonthName={currentMonthName} />
 
       {/* SUSPENSE BOUNDARY FOR TRANSITION SKELETON */}
       <div className="min-h-80">
@@ -36,11 +33,10 @@ export default async function AgendaPage({ searchParams }: AgendaPageProps) {
       </div>
 
       {/* FILLER — agar tidak terlalu kosong */}
-      <div className="bg-accent space-y-4 rounded-2xl border p-3 text-center sm:p-4">
+      <div className="space-y-4 rounded-2xl border bg-accent p-3 text-center sm:p-4">
         <h3 className="font-semibold">Punya ide kegiatan?</h3>
-        <p className="text-muted-foreground mx-auto mt-1 max-w-md text-sm">
-          Ajukan kegiatan warga RPTRA Cibubur — senam, posyandu, lomba, atau
-          pelatihan.
+        <p className="mx-auto mt-1 max-w-md text-sm text-muted-foreground">
+          Ajukan kegiatan warga RPTRA Cibubur — senam, posyandu, lomba, atau pelatihan.
         </p>
         <div className="flex flex-col justify-center gap-2 sm:flex-row">
           <Button asChild variant="outline">
@@ -85,9 +81,7 @@ function Empty() {
         priority={false}
       />
       <div className="space-y-1">
-        <p className="text-sm font-semibold text-zinc-700">
-          Belum ada kegiatan pada tanggal ini
-        </p>
+        <p className="text-sm font-semibold text-zinc-700">Belum ada kegiatan pada tanggal ini</p>
         <p className="text-xs text-zinc-500">
           Coba pilih tanggal lain di atas atau kembali lagi nanti.
         </p>

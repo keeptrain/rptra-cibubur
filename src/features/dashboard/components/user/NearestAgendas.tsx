@@ -2,39 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowUpRightIcon,
-  CalendarOffIcon,
-  Clock,
-  MapPin,
-  SearchIcon,
-  Users,
-} from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { ArrowUpRightIcon, CalendarOffIcon, Clock, MapPin, SearchIcon, Users } from "lucide-react";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import AttendanceButton from "@/features/agenda/components/AttendanceButton";
 import { DashboardUserAgendaItem } from "@/features/agenda/api/getDashboardUserAgendas";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@/components/ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 
-export default function NearestAgendas({
-  agendas,
-}: {
-  agendas: DashboardUserAgendaItem[];
-}) {
+export default function NearestAgendas({ agendas }: { agendas: DashboardUserAgendaItem[] }) {
   const [limit, setLimit] = useState("3");
   const [page, setPage] = useState(0);
   const perPage = Number(limit);
@@ -48,10 +24,12 @@ export default function NearestAgendas({
         <CardTitle>Agenda Terdekat </CardTitle>
         <div className="flex justify-between">
           <Button variant="link" size="sm" className="px-0" asChild>
-            <Link href="/protected-agenda">Lihat semua agenda <ArrowUpRightIcon /></Link>
+            <Link href="/protected-agenda">
+              Lihat semua agenda <ArrowUpRightIcon />
+            </Link>
           </Button>
           <div className="flex items-center gap-2">
-            <span className="text-muted-foreground text-xs">Tampilkan</span>
+            <span className="text-xs text-muted-foreground">Tampilkan</span>
             <NativeSelect
               value={limit}
               onChange={(e) => {
@@ -78,7 +56,7 @@ export default function NearestAgendas({
         {visible.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12">
             <CalendarOffIcon className="size-12 text-neutral-300" />
-            <p className="text-muted-foreground py-6 text-xs">
+            <p className="py-6 text-xs text-muted-foreground">
               Belum ada agenda kegiatan mendatang.
             </p>
           </div>
@@ -91,7 +69,7 @@ export default function NearestAgendas({
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex justify-between">
-                <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
+                <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                   <span className="flex items-center gap-1">
                     <Clock className="size-3.5" /> {item.time}
                   </span>
@@ -100,10 +78,7 @@ export default function NearestAgendas({
                     <MapPin className="size-3.5" /> {item.location}
                   </span>
                 </div>
-                <AttendanceButton
-                  agendaId={item.id}
-                  isAttending={item.isAttending}
-                />
+                <AttendanceButton agendaId={item.id} isAttending={item.isAttending} />
               </CardContent>
             </Card>
           ))
@@ -111,7 +86,7 @@ export default function NearestAgendas({
       </CardContent>
       {agendas.length > 0 && (
         <CardFooter className="flex items-center justify-between">
-          <span className="text-muted-foreground text-xs">
+          <span className="text-xs text-muted-foreground">
             Hal {page + 1} dari {totalPages}
           </span>
           <div className="flex gap-2">

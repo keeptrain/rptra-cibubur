@@ -21,19 +21,14 @@ function formatDate(d: string) {
   });
 }
 
-function toHeroAgenda(
-  raw: Omit<HeroAgenda, "formattedDate"> | null,
-): HeroAgenda | null {
+function toHeroAgenda(raw: Omit<HeroAgenda, "formattedDate"> | null): HeroAgenda | null {
   if (!raw) return null;
   return { ...raw, formattedDate: formatDate(raw.eventDate) };
 }
 
 export async function getHeroActivitiesData() {
   const supabase = createAnonClient();
-  const [nearest, latest] = await Promise.all([
-    fetchNearest(supabase),
-    fetchLatest(supabase),
-  ]);
+  const [nearest, latest] = await Promise.all([fetchNearest(supabase), fetchLatest(supabase)]);
   return { nearest, latest };
 }
 
@@ -41,9 +36,7 @@ async function fetchNearest(supabase: SupabaseAnonClient) {
   const wibToday = getCurrentWibDateDetails().fullDate;
   const { data } = await supabase
     .from("park_agendas")
-    .select(
-      "id, title, eventDate:event_date, startTime:start_time, endTime:end_time, location",
-    )
+    .select("id, title, eventDate:event_date, startTime:start_time, endTime:end_time, location")
     .is("deleted_at", null)
     .eq("status", "UPCOMING")
     .gte("event_date", wibToday)
@@ -61,9 +54,7 @@ async function fetchNearest(supabase: SupabaseAnonClient) {
 async function fetchLatest(supabase: SupabaseAnonClient) {
   const { data } = await supabase
     .from("park_agendas")
-    .select(
-      "id, title, eventDate:event_date, startTime:start_time, endTime:end_time, location",
-    )
+    .select("id, title, eventDate:event_date, startTime:start_time, endTime:end_time, location")
     .is("deleted_at", null)
     .eq("status", "COMPLETED")
     .order("event_date", { ascending: false })

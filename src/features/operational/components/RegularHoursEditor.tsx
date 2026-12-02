@@ -3,14 +3,7 @@
 import { useState, useEffect, memo } from "react";
 import { OperatingHourItem } from "../api/getOperatingHours";
 import { updateOperatingHoursAction } from "../actions/updateOperatingHoursAction";
-import {
-  Clock,
-  Check,
-  AlertCircle,
-  Save,
-  ChevronDown,
-  ChevronUp,
-} from "lucide-react";
+import { Clock, Check, AlertCircle, Save, ChevronDown, ChevronUp } from "lucide-react";
 
 interface RegularHoursEditorProps {
   initialHours: OperatingHourItem[];
@@ -75,9 +68,7 @@ const defaultDays: OperatingHourItem[] = [
   },
 ];
 
-export default function RegularHoursEditor({
-  initialHours,
-}: RegularHoursEditorProps) {
+export default function RegularHoursEditor({ initialHours }: RegularHoursEditorProps) {
   const [hours, setHours] = useState<OperatingHourItem[]>(
     initialHours && initialHours.length > 0 ? initialHours : defaultDays,
   );
@@ -91,9 +82,7 @@ export default function RegularHoursEditor({
 
   const handleUpdateItem = (updatedItem: OperatingHourItem) => {
     setHours((prev) =>
-      prev.map((item) =>
-        item.day_of_week === updatedItem.day_of_week ? updatedItem : item,
-      ),
+      prev.map((item) => (item.day_of_week === updatedItem.day_of_week ? updatedItem : item)),
     );
   };
 
@@ -119,9 +108,7 @@ export default function RegularHoursEditor({
             item={item}
             isExpanded={expandedDay === item.day_of_week}
             onToggleExpand={() =>
-              setExpandedDay(
-                expandedDay === item.day_of_week ? null : item.day_of_week,
-              )
+              setExpandedDay(expandedDay === item.day_of_week ? null : item.day_of_week)
             }
             onSaveSuccess={handleUpdateItem}
             onCloseExpand={() => setExpandedDay(null)}
@@ -150,12 +137,8 @@ const DayCardItem = memo(function DayCardItem({
 }: DayCardItemProps) {
   // Local state per card to prevent parent re-renders on keystroke
   const [localIsOpen, setLocalIsOpen] = useState(item.is_open);
-  const [localOpenTime, setLocalOpenTime] = useState(
-    item.open_time.slice(0, 5),
-  );
-  const [localCloseTime, setLocalCloseTime] = useState(
-    item.close_time.slice(0, 5),
-  );
+  const [localOpenTime, setLocalOpenTime] = useState(item.open_time.slice(0, 5));
+  const [localCloseTime, setLocalCloseTime] = useState(item.close_time.slice(0, 5));
   const [isSaving, setIsSaving] = useState(false);
   const [feedback, setFeedback] = useState<{
     msg: string;
@@ -239,15 +222,11 @@ const DayCardItem = memo(function DayCardItem({
         className="flex w-full cursor-pointer items-start justify-between text-left"
       >
         <div className="space-y-1">
-          <span className="text-xs font-bold text-slate-900">
-            {item.day_name}
-          </span>
+          <span className="text-xs font-bold text-slate-900">{item.day_name}</span>
 
           <div className="flex items-center gap-1.5">
             <span
-              className={`size-1.5 rounded-full ${
-                localIsOpen ? "bg-emerald-600" : "bg-rose-600"
-              }`}
+              className={`size-1.5 rounded-full ${localIsOpen ? "bg-emerald-600" : "bg-rose-600"}`}
             />
             <span
               className={`text-[11px] font-semibold ${
@@ -272,28 +251,20 @@ const DayCardItem = memo(function DayCardItem({
       {!isExpanded && (
         <div className="mt-3 flex items-center gap-1 text-xs font-bold text-slate-700">
           <Clock className="size-3.5 shrink-0 text-slate-400" />
-          <span>
-            {localIsOpen
-              ? `${localOpenTime} - ${localCloseTime}`
-              : "Tutup (Libur)"}
-          </span>
+          <span>{localIsOpen ? `${localOpenTime} - ${localCloseTime}` : "Tutup (Libur)"}</span>
         </div>
       )}
 
       {/* INLINE EXPANDED EDIT FORM (ISOLATED) */}
       {isExpanded && (
-        <div className="animate-in fade-in mt-3 space-y-3 border-t border-emerald-200/60 pt-3 text-left">
+        <div className="mt-3 animate-in space-y-3 border-t border-emerald-200/60 pt-3 text-left fade-in">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-slate-700">
-              Status Hari Ini:
-            </span>
+            <span className="text-xs font-bold text-slate-700">Status Hari Ini:</span>
             <button
               type="button"
               onClick={() => setLocalIsOpen(!localIsOpen)}
               className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-bold transition-colors ${
-                localIsOpen
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-rose-100 text-rose-800"
+                localIsOpen ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
               }`}
             >
               <span

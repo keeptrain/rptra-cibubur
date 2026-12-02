@@ -5,10 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { cookies } from "next/headers";
 import { updateTag, revalidatePath } from "next/cache";
 
-export async function updateParkStatusAction(
-  status: "OPEN" | "CLOSED",
-  reasonNotice: string,
-) {
+export async function updateParkStatusAction(status: "OPEN" | "CLOSED", reasonNotice: string) {
   try {
     const user = await getCurrentUser();
 
@@ -27,13 +24,11 @@ export async function updateParkStatusAction(
     const supabase = await createClient(cookieStore);
 
     // Insert log record into park_operation_logs via Server Client with RLS
-    const { error: insertError } = await supabase
-      .from("park_operation_logs")
-      .insert({
-        override_date: todayStr,
-        status: status,
-        reason_notice: reasonNotice.trim() || "Taman ditutup sementara.",
-      });
+    const { error: insertError } = await supabase.from("park_operation_logs").insert({
+      override_date: todayStr,
+      status: status,
+      reason_notice: reasonNotice.trim() || "Taman ditutup sementara.",
+    });
 
     if (insertError) {
       return {

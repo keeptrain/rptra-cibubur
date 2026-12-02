@@ -27,25 +27,20 @@ export default function ParkRulesSection() {
   ];
 
   return (
-    <section
-      id="rules"
-      className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
-    >
+    <section id="rules" className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
       <div className="mb-8 grid gap-6 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-7">
-          <span className="text-primary inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest">
-            <span className="bg-primary size-2" /> PANDUAN BERKUNJUNG
+          <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest text-primary">
+            <span className="size-2 bg-primary" /> PANDUAN BERKUNJUNG
           </span>
           <h2 className="mt-2 text-3xl leading-tight font-bold tracking-tight sm:text-4xl lg:text-5xl">
-            Dijaga{" "}
-            <span className="text-primary font-semibold italic">bersama</span>{" "}
-            <br /> untuk warga
+            Dijaga <span className="font-semibold text-primary italic">bersama</span> <br /> untuk
+            warga
           </h2>
         </div>
         <p className="max-w-md self-end text-xs leading-relaxed text-zinc-600 lg:col-span-5">
-          RPTRA Cibubur hadir sebagai ruang aman bagi anak dan sarana
-          silaturahmi warga. Empat prinsip sederhana ini menjaga taman tetap
-          nyaman untuk semua.
+          RPTRA Cibubur hadir sebagai ruang aman bagi anak dan sarana silaturahmi warga. Empat
+          prinsip sederhana ini menjaga taman tetap nyaman untuk semua.
         </p>
       </div>
 
@@ -53,12 +48,8 @@ export default function ParkRulesSection() {
         {rules.map((rule) => (
           <div key={rule.num} className="flex flex-col justify-between">
             <div>
-              <h4 className="text-sm font-semibold text-zinc-900">
-                {rule.title}
-              </h4>
-              <p className="mt-2 text-xs leading-relaxed text-zinc-600">
-                {rule.desc}
-              </p>
+              <h4 className="text-sm font-semibold text-zinc-900">{rule.title}</h4>
+              <p className="mt-2 text-xs leading-relaxed text-zinc-600">{rule.desc}</p>
             </div>
             <div className="mt-8">
               <span
@@ -66,9 +57,7 @@ export default function ParkRulesSection() {
               >
                 {rule.num}
               </span>
-              <div
-                className={`mt-1 h-0.5 ${rule.active ? "bg-primary" : "bg-zinc-200"}`}
-              />
+              <div className={`mt-1 h-0.5 ${rule.active ? "bg-primary" : "bg-zinc-200"}`} />
             </div>
           </div>
         ))}

@@ -1,0 +1,6 @@
+{
+  "sortTailwindcss": {
+    "stylesheet": "./src/app/globals.css",
+    "functions": ["cn", "clsx", "cva", "tv", "twMerge", "twJoin"]
+  }
+}

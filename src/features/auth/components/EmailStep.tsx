@@ -13,10 +13,7 @@ interface EmailStepProps {
   onSuccessNext: (email: string) => void;
 }
 
-export default function EmailStep({
-  defaultEmail = "",
-  onSuccessNext,
-}: EmailStepProps) {
+export default function EmailStep({ defaultEmail = "", onSuccessNext }: EmailStepProps) {
   const [state, formAction, isPending] = useActionState(sendOtpAction, null);
 
   useEffect(() => {
@@ -40,10 +37,7 @@ export default function EmailStep({
 
       <input type="hidden" name="mode" value="send" />
       <div className="space-y-2">
-        <label
-          htmlFor="email"
-          className="block text-xs font-semibold text-zinc-700"
-        >
+        <label htmlFor="email" className="block text-xs font-semibold text-zinc-700">
           Email <span className="text-rose-500">*</span>
         </label>
 
@@ -60,12 +54,7 @@ export default function EmailStep({
       </div>
 
       <TurnstileWidget action="sending-otp" resetKey={state?.error} />
-      <Button
-        type="submit"
-        size="lg"
-        disabled={isPending}
-        className="w-full gap-2"
-      >
+      <Button type="submit" size="lg" disabled={isPending} className="w-full gap-2">
         {isPending ? "Mengirim kode OTP..." : "Kirim kode OTP"}
         <ArrowRightIcon className="size-4" />
       </Button>

@@ -135,13 +135,9 @@ export default function OperationLogsHistoryTable({
                   <td className="px-3 py-3 font-bold whitespace-nowrap text-slate-900">
                     {log.override_date}
                   </td>
-                  <td className="px-3 py-3 whitespace-nowrap">
-                    {getStatusBadge(log.status)}
-                  </td>
+                  <td className="px-3 py-3 whitespace-nowrap">{getStatusBadge(log.status)}</td>
                   <td className="px-3 py-3 font-medium whitespace-nowrap text-slate-700">
-                    {log.status === "MODIFIED" &&
-                    log.custom_open_time &&
-                    log.custom_close_time
+                    {log.status === "MODIFIED" && log.custom_open_time && log.custom_close_time
                       ? `${log.custom_open_time.slice(0, 5)} - ${log.custom_close_time.slice(0, 5)} WIB`
                       : "-"}
                   </td>
@@ -169,8 +165,7 @@ export default function OperationLogsHistoryTable({
       {data.totalPages > 1 && (
         <div className="flex items-center justify-between border-t border-slate-100 pt-3 text-xs">
           <span className="font-semibold text-slate-500">
-            Halaman {data.currentPage} dari {data.totalPages} ({data.totalCount}{" "}
-            data)
+            Halaman {data.currentPage} dari {data.totalPages} ({data.totalCount} data)
           </span>
 
           <div className="flex items-center gap-1.5">
@@ -187,9 +182,7 @@ export default function OperationLogsHistoryTable({
             <button
               type="button"
               disabled={page >= data.totalPages || isLoading}
-              onClick={() =>
-                setPage((prev) => Math.min(data.totalPages, prev + 1))
-              }
+              onClick={() => setPage((prev) => Math.min(data.totalPages, prev + 1))}
               className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-40"
             >
               Selanjutnya

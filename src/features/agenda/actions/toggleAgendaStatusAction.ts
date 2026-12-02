@@ -7,7 +7,7 @@ import { ActionResult } from "./createAgendaAction";
 
 export async function toggleAgendaStatusAction(
   id: string,
-  targetStatus: "UPCOMING" | "COMPLETED"
+  targetStatus: "UPCOMING" | "COMPLETED",
 ): Promise<ActionResult> {
   if (!id || typeof id !== "string") {
     return {

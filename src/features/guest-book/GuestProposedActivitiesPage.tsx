@@ -1,21 +1,14 @@
 import MainContainer from "@/components/container/MainContainer";
 import GuestActivityList from "./components/GuestActivityList";
 import GuestProposedActivityForm from "./components/GuestProposedActivityForm";
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 export default function GuestProposedActivitiesPage() {
   return (
     <MainContainer>
       <div className="space-y-2 text-center sm:text-left">
-        <h1 className="text-2xl font-semibold tracking-tight">
-          Ajukan Kegiatan
-        </h1>
-        <p className="text-muted-foreground text-sm">
+        <h1 className="text-2xl font-semibold tracking-tight">Ajukan Kegiatan</h1>
+        <p className="text-sm text-muted-foreground">
           Ide kegiatan dari warga — guest book tanpa login.
         </p>
       </div>

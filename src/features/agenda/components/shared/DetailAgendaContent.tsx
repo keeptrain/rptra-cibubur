@@ -19,10 +19,7 @@ interface AgendaDetailContentProps {
   renderActions: (agenda: DetailAgendaItem) => ReactNode;
 }
 
-export async function AgendaDetailContent({
-  id,
-  renderActions,
-}: AgendaDetailContentProps) {
+export async function AgendaDetailContent({ id, renderActions }: AgendaDetailContentProps) {
   const agenda = await getAgendaById(id);
 
   if (!agenda) {
@@ -38,9 +35,7 @@ export async function AgendaDetailContent({
     );
   }
 
-  return (
-    <DetailAgendaCard agenda={agenda}>{renderActions(agenda)}</DetailAgendaCard>
-  );
+  return <DetailAgendaCard agenda={agenda}>{renderActions(agenda)}</DetailAgendaCard>;
 }
 
 interface DetailAgendaCardProps {
@@ -52,10 +47,7 @@ interface DetailAgendaCardProps {
  * Server-Only Reusable Agenda Detail Card Component.
  * Content-first, clean monochrome styling, elegant metadata presentation.
  */
-export default function DetailAgendaCard({
-  agenda,
-  children,
-}: DetailAgendaCardProps) {
+export default function DetailAgendaCard({ agenda, children }: DetailAgendaCardProps) {
   const isCompleted = agenda.status === "COMPLETED";
 
   return (
@@ -120,9 +112,7 @@ export default function DetailAgendaCard({
               <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
                 Lokasi / Area
               </span>
-              <p className="text-xs font-bold text-zinc-800">
-                {agenda.location}
-              </p>
+              <p className="text-xs font-bold text-zinc-800">{agenda.location}</p>
             </div>
           </div>
 
@@ -135,9 +125,7 @@ export default function DetailAgendaCard({
               <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
                 Penyelenggara
               </span>
-              <p className="text-xs font-bold text-zinc-800">
-                {agenda.organizer}
-              </p>
+              <p className="text-xs font-bold text-zinc-800">{agenda.organizer}</p>
             </div>
           </div>
 
@@ -150,9 +138,7 @@ export default function DetailAgendaCard({
               <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
                 Target Peserta
               </span>
-              <p className="text-xs font-bold text-zinc-800">
-                {agenda.targetAudience}
-              </p>
+              <p className="text-xs font-bold text-zinc-800">{agenda.targetAudience}</p>
             </div>
           </div>
 
@@ -165,30 +151,28 @@ export default function DetailAgendaCard({
               <span className="text-[10px] font-bold tracking-wider text-zinc-400 uppercase">
                 Kontak Informasi
               </span>
-              <p className="text-xs font-bold text-zinc-800">
-                {agenda.contactPerson}
-              </p>
+              <p className="text-xs font-bold text-zinc-800">{agenda.contactPerson}</p>
             </div>
           </div>
         </div>
 
-          {/* FULL DESCRIPTION SECTION */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <h3 className="flex items-center gap-2 text-xs font-bold tracking-wider text-zinc-900 uppercase">
-                <FileText className="size-4 text-zinc-500" />
-                Deskripsi & Rincian Kegiatan
-              </h3>
-              {agenda.attendeeCount !== undefined && (
-                <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
-                  {agenda.attendeeCount} Warga Hadir
-                </span>
-              )}
-            </div>
-            <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/50 p-4 text-xs leading-relaxed font-medium whitespace-pre-line text-zinc-700">
-              {agenda.description}
-            </div>
+        {/* FULL DESCRIPTION SECTION */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between">
+            <h3 className="flex items-center gap-2 text-xs font-bold tracking-wider text-zinc-900 uppercase">
+              <FileText className="size-4 text-zinc-500" />
+              Deskripsi & Rincian Kegiatan
+            </h3>
+            {agenda.attendeeCount !== undefined && (
+              <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-bold text-emerald-700">
+                {agenda.attendeeCount} Warga Hadir
+              </span>
+            )}
           </div>
+          <div className="rounded-xl border border-zinc-200/80 bg-zinc-50/50 p-4 text-xs leading-relaxed font-medium whitespace-pre-line text-zinc-700">
+            {agenda.description}
+          </div>
+        </div>
 
         {/* SECONDARY IMAGE (DOCUMENTATION AT THE BOTTOM, NOT HERO BANNER) */}
         {agenda.bannerUrl ? (
@@ -211,9 +195,7 @@ export default function DetailAgendaCard({
       </div>
 
       {/* OPTIONAL BOTTOM SLOT FOR ACTIONS */}
-      {children ? (
-        <div className="mt-6 border-t border-zinc-100 pt-4">{children}</div>
-      ) : null}
+      {children ? <div className="mt-6 border-t border-zinc-100 pt-4">{children}</div> : null}
     </>
   );
 }

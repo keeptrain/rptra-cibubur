@@ -9,15 +9,11 @@ export default function FacilitiesSection() {
       className="mx-auto w-full max-w-7xl space-y-8 px-4 py-8 sm:px-6 sm:py-12 lg:px-8"
     >
       <div className="text-center">
-        <span className="text-primary inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest">
-          <span className="bg-primary size-2" /> FASILITAS
+        <span className="inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest text-primary">
+          <span className="size-2 bg-primary" /> FASILITAS
         </span>
         <h2 className="mx-auto mt-2 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-          Lima zona{" "}
-          <span className="text-primary font-semibold italic">
-            untuk tumbuh
-          </span>{" "}
-          bersama
+          Lima zona <span className="font-semibold text-primary italic">untuk tumbuh</span> bersama
         </h2>
       </div>
       <FacilityShowcase />
@@ -44,10 +40,8 @@ export function FacilityShowcase() {
             className={`relative min-h-30 overflow-hidden md:min-h-50 ${isBottom ? "lg:col-span-3" : "lg:col-span-2"}`}
           >
             <CardHeader className="relative space-y-2 p-6">
-              <CardTitle className="max-w-[60%] text-base leading-tight">
-                {item.title}
-              </CardTitle>
-              <p className="text-muted-foreground line-clamp-3 max-w-[55%] text-xs leading-relaxed">
+              <CardTitle className="max-w-[60%] text-base leading-tight">{item.title}</CardTitle>
+              <p className="line-clamp-3 max-w-[55%] text-xs leading-relaxed text-muted-foreground">
                 {item.desc}
               </p>
             </CardHeader>

@@ -1,11 +1,7 @@
 import { createClient } from "@/lib/supabase/client";
 import { getAgendaQuery } from "../services/getAgendaServices";
 import { AgendaItem as PublicAgendaItem } from "../constants/agendas";
-import {
-  getCurrentWibDateDetails,
-  getIndonesianMonthYear,
-  getNext7WibDays,
-} from "../utils/utils";
+import { getCurrentWibDateDetails, getIndonesianMonthYear, getNext7WibDays } from "../utils/utils";
 import { isEventOngoing } from "../utils/isEventOngoing";
 import { isEventTimePassed } from "../utils/isEventTimePassed";
 
@@ -27,10 +23,7 @@ function getDayNameIndonesian(dateStr: string): string {
 export async function getPublicAgendas(selectedDayParam?: string) {
   const wibDate = getCurrentWibDateDetails();
   const supabase = createClient();
-  const { agendas: dbAgendas, serverWibToday } = await getAgendaQuery(
-    supabase,
-    wibDate,
-  );
+  const { agendas: dbAgendas, serverWibToday } = await getAgendaQuery(supabase, wibDate);
 
   const next7Days = getNext7WibDays(wibDate);
   const defaultDayDate = next7Days[0]?.dateStr || "";
@@ -47,8 +40,7 @@ export async function getPublicAgendas(selectedDayParam?: string) {
 
     attendances?.forEach((row) => {
       if (row.agenda_id) {
-        attendanceCounts[row.agenda_id] =
-          (attendanceCounts[row.agenda_id] || 0) + 1;
+        attendanceCounts[row.agenda_id] = (attendanceCounts[row.agenda_id] || 0) + 1;
       }
     });
   }

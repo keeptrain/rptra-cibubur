@@ -32,7 +32,7 @@ export default function CreateAgendaForm({ onSuccess }: CreateAgendaFormProps) {
 
     setIsSubmitting(false);
     setSuccessMessage("Agenda kegiatan baru berhasil ditambahkan!");
-    
+
     // Reset form fields
     setFormData({
       title: "",
@@ -57,9 +57,7 @@ export default function CreateAgendaForm({ onSuccess }: CreateAgendaFormProps) {
       {/* HEADER WITH TOGGLE BUTTON */}
       <div className="flex items-center justify-between gap-3">
         <div>
-          <h3 className="text-sm font-bold text-slate-900">
-            Tambah Agenda Kegiatan Baru
-          </h3>
+          <h3 className="text-sm font-bold text-slate-900">Tambah Agenda Kegiatan Baru</h3>
           <p className="text-xs font-medium text-slate-500">
             Publikasikan jadwal acara atau kegiatan publik RPTRA untuk warga
           </p>
@@ -87,7 +85,7 @@ export default function CreateAgendaForm({ onSuccess }: CreateAgendaFormProps) {
       {/* SUCCESS NOTIFICATION */}
       {successMessage ? (
         <div className="flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 p-3 text-xs font-semibold text-emerald-800">
-          <CheckCircle2 className="size-4 text-emerald-600 shrink-0" />
+          <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />
           <span>{successMessage}</span>
         </div>
       ) : null}
@@ -106,7 +104,7 @@ export default function CreateAgendaForm({ onSuccess }: CreateAgendaFormProps) {
               placeholder="Contoh: Senam Sehat Lansia & Posyandu"
               value={formData.title}
               onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs font-medium text-slate-900 outline-none transition-colors focus:border-emerald-500 focus:bg-white focus:ring-1 focus:ring-emerald-500"
+              className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-3.5 py-2 text-xs font-medium text-slate-900 transition-colors outline-none focus:border-emerald-500 focus:bg-white focus:ring-1 focus:ring-emerald-500"
             />
           </div>
 

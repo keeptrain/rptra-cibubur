@@ -13,39 +13,39 @@ export const AgendaInputSchema = v.object({
     v.string("Judul kegiatan wajib berupa teks."),
     v.trim(),
     v.minLength(5, "Judul kegiatan minimal 5 karakter."),
-    v.maxLength(150, "Judul kegiatan maksimal 150 karakter.")
+    v.maxLength(150, "Judul kegiatan maksimal 150 karakter."),
   ),
   eventDate: v.pipe(
     v.string("Tanggal kegiatan wajib diisi."),
     v.trim(),
-    v.regex(DATE_REGEX, "Format tanggal tidak valid (harus YYYY-MM-DD).")
+    v.regex(DATE_REGEX, "Format tanggal tidak valid (harus YYYY-MM-DD)."),
   ),
   startTime: v.pipe(
     v.string("Jam mulai wajib diisi."),
     v.trim(),
-    v.regex(TIME_REGEX, "Format jam mulai tidak valid (contoh: 08:00).")
+    v.regex(TIME_REGEX, "Format jam mulai tidak valid (contoh: 08:00)."),
   ),
   endTime: v.pipe(
     v.string("Jam selesai wajib diisi."),
     v.trim(),
-    v.regex(TIME_REGEX, "Format jam selesai tidak valid (contoh: 11:00).")
+    v.regex(TIME_REGEX, "Format jam selesai tidak valid (contoh: 11:00)."),
   ),
   location: v.pipe(
     v.string("Lokasi kegiatan wajib berupa teks."),
     v.trim(),
-    v.minLength(3, "Lokasi kegiatan minimal 3 karakter.")
+    v.minLength(3, "Lokasi kegiatan minimal 3 karakter."),
   ),
   organizer: v.pipe(
     v.string("Penyelenggara kegiatan wajib berupa teks."),
     v.trim(),
-    v.minLength(3, "Penyelenggara kegiatan minimal 3 karakter.")
+    v.minLength(3, "Penyelenggara kegiatan minimal 3 karakter."),
   ),
   targetAudience: v.optional(v.string()),
   contactPerson: v.optional(v.string()),
   bannerUrl: v.optional(v.string()),
   description: v.optional(v.string()),
   status: v.optional(
-    v.picklist(["UPCOMING", "COMPLETED"], "Status harus UPCOMING atau COMPLETED.")
+    v.picklist(["UPCOMING", "COMPLETED"], "Status harus UPCOMING atau COMPLETED."),
   ),
 });
 
@@ -55,56 +55,50 @@ export type AgendaInput = v.InferOutput<typeof AgendaInputSchema>;
  * Valibot Schema for Agenda Update Payload (requires valid UUID id)
  */
 export const AgendaUpdateSchema = v.object({
-  id: v.pipe(
-    v.string("ID agenda wajib diisi."),
-    v.trim(),
-    v.uuid("Format ID agenda tidak valid.")
-  ),
+  id: v.pipe(v.string("ID agenda wajib diisi."), v.trim(), v.uuid("Format ID agenda tidak valid.")),
   title: v.pipe(
     v.string("Judul kegiatan wajib berupa teks."),
     v.trim(),
     v.minLength(5, "Judul kegiatan minimal 5 karakter."),
-    v.maxLength(150, "Judul kegiatan maksimal 150 karakter.")
+    v.maxLength(150, "Judul kegiatan maksimal 150 karakter."),
   ),
   eventDate: v.pipe(
     v.string("Tanggal kegiatan wajib diisi."),
     v.trim(),
-    v.regex(DATE_REGEX, "Format tanggal tidak valid (harus YYYY-MM-DD).")
+    v.regex(DATE_REGEX, "Format tanggal tidak valid (harus YYYY-MM-DD)."),
   ),
   startTime: v.pipe(
     v.string("Jam mulai wajib diisi."),
     v.trim(),
-    v.regex(TIME_REGEX, "Format jam mulai tidak valid (contoh: 08:00).")
+    v.regex(TIME_REGEX, "Format jam mulai tidak valid (contoh: 08:00)."),
   ),
   endTime: v.pipe(
     v.string("Jam selesai wajib diisi."),
     v.trim(),
-    v.regex(TIME_REGEX, "Format jam selesai tidak valid (contoh: 11:00).")
+    v.regex(TIME_REGEX, "Format jam selesai tidak valid (contoh: 11:00)."),
   ),
   location: v.pipe(
     v.string("Lokasi kegiatan wajib berupa teks."),
     v.trim(),
-    v.minLength(3, "Lokasi kegiatan minimal 3 karakter.")
+    v.minLength(3, "Lokasi kegiatan minimal 3 karakter."),
   ),
   organizer: v.pipe(
     v.string("Penyelenggara kegiatan wajib berupa teks."),
     v.trim(),
-    v.minLength(3, "Penyelenggara kegiatan minimal 3 karakter.")
+    v.minLength(3, "Penyelenggara kegiatan minimal 3 karakter."),
   ),
   targetAudience: v.optional(v.string()),
   contactPerson: v.optional(v.string()),
   bannerUrl: v.optional(v.string()),
   description: v.optional(v.string()),
   status: v.optional(
-    v.picklist(["UPCOMING", "COMPLETED"], "Status harus UPCOMING atau COMPLETED.")
+    v.picklist(["UPCOMING", "COMPLETED"], "Status harus UPCOMING atau COMPLETED."),
   ),
 });
 
 export type AgendaUpdateInput = v.InferOutput<typeof AgendaUpdateSchema>;
 
-export type ValidationResult<T> =
-  | { success: true; data: T }
-  | { success: false; errors: string[] };
+export type ValidationResult<T> = { success: true; data: T } | { success: false; errors: string[] };
 
 /**
  * Pure synchronous validation helper for Agenda Creation
@@ -136,9 +130,7 @@ export function validateAgendaInput(input: unknown): ValidationResult<AgendaInpu
 /**
  * Pure synchronous validation helper for Agenda Update
  */
-export function validateAgendaUpdateInput(
-  input: unknown
-): ValidationResult<AgendaUpdateInput> {
+export function validateAgendaUpdateInput(input: unknown): ValidationResult<AgendaUpdateInput> {
   const result = v.safeParse(AgendaUpdateSchema, input);
 
   if (!result.success) {

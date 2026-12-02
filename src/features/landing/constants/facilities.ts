@@ -1,11 +1,4 @@
-import {
-  Smile,
-  BookOpen,
-  Trophy,
-  Sprout,
-  Users,
-  LucideIcon,
-} from "lucide-react";
+import { Smile, BookOpen, Trophy, Sprout, Users, LucideIcon } from "lucide-react";
 
 export interface FacilityItem {
   id: string;

@@ -3,11 +3,7 @@
 import { useActionState, useEffect, useId, useState } from "react";
 import { ArrowRight, RefreshCw, AlertCircleIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
+import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import { sendOtpAction, verifyOtpAction } from "../actions/loginActions";
 import { Input } from "@/components/ui/input";
 import TurnstileWidget from "@/components/TurnstileWidget";
@@ -56,14 +52,9 @@ export default function OtpStep({ email, onBackToEmail }: OtpStepProps) {
   return (
     <div className="space-y-5">
       {globalMessage && (
-        <Alert
-          variant={isSuccess ? "default" : "destructive"}
-          className="max-w-full"
-        >
+        <Alert variant={isSuccess ? "default" : "destructive"} className="max-w-full">
           <AlertCircleIcon />
-          <AlertTitle>
-            {isSuccess ? "Berhasil" : "Terjadi kesalahan"}
-          </AlertTitle>
+          <AlertTitle>{isSuccess ? "Berhasil" : "Terjadi kesalahan"}</AlertTitle>
           <AlertDescription>{globalMessage}</AlertDescription>
         </Alert>
       )}
@@ -88,11 +79,7 @@ export default function OtpStep({ email, onBackToEmail }: OtpStepProps) {
 
       <form id={id} action={formAction}>
         <input type="hidden" name="email" value={email} />
-        <TurnstileWidget
-          hidden
-          action="otp-step"
-          resetKey={turnstileResetKey}
-        />
+        <TurnstileWidget hidden action="otp-step" resetKey={turnstileResetKey} />
         <OtpVerifyForm isPending={isPending} />
       </form>
 
@@ -130,9 +117,9 @@ function OtpVerifyForm({ isPending }: { isPending: boolean }) {
             </InputOTPGroup>
           </InputOTP>
         </div>
-        <p className="text-foreground/70 pt-1 text-center text-xs">
-          Kode 6-digit dikirimkan ke inbox email Anda. Jika tidak ada di inbox,
-          silakan cek folder spam/junk.
+        <p className="pt-1 text-center text-xs text-foreground/70">
+          Kode 6-digit dikirimkan ke inbox email Anda. Jika tidak ada di inbox, silakan cek folder
+          spam/junk.
         </p>
       </div>
       <Button
@@ -191,9 +178,7 @@ function ResendButton({
         className="gap-2 text-xs"
       >
         <RefreshCw className={`size-3.5 ${isPending ? "animate-spin" : ""}`} />
-        {cooldown > 0
-          ? `Kirim ulang kode (${cooldown}s)`
-          : "Kirim ulang kode OTP"}
+        {cooldown > 0 ? `Kirim ulang kode (${cooldown}s)` : "Kirim ulang kode OTP"}
       </Button>
     </div>
   );

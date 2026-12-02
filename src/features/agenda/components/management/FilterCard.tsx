@@ -30,15 +30,11 @@ export default function FilterCard({
       }`}
     >
       <div className="flex min-w-0 flex-1 items-center gap-2.5 sm:gap-3">
-        <div
-          className={`flex size-9 shrink-0 items-center justify-center sm:size-10`}
-        >
+        <div className={`flex size-9 shrink-0 items-center justify-center sm:size-10`}>
           <IconComponent className={`size-4 sm:size-5`} />
         </div>
         <div className="min-w-0 flex-1">
-          <span className="block text-base leading-tight sm:text-xl">
-            {count}
-          </span>
+          <span className="block text-base leading-tight sm:text-xl">{count}</span>
           <span title={agenda.title} className="block truncate text-xs">
             {agenda.title}
           </span>

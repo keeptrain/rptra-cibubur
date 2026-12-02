@@ -6,9 +6,7 @@ interface DetailAgendaSkeletonProps {
  * Loading Skeleton for Detail Agenda page.
  * Supports isRounded prop: renders rounded-xl for public view, and sharp corners for admin view.
  */
-export default function DetailAgendaSkeleton({
-  isRounded = false,
-}: DetailAgendaSkeletonProps) {
+export default function DetailAgendaSkeleton({ isRounded = false }: DetailAgendaSkeletonProps) {
   return (
     <div
       className={`animate-pulse border border-zinc-200 bg-white p-6 text-left shadow-2xs sm:p-8 ${

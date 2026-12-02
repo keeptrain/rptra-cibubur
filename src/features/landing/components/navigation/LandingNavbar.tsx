@@ -52,11 +52,7 @@ function SharedNavigations() {
   );
 }
 
-export function LoginOrDashboardButton({
-  isLoggedIn,
-}: {
-  isLoggedIn: boolean;
-}) {
+export function LoginOrDashboardButton({ isLoggedIn }: { isLoggedIn: boolean }) {
   return isLoggedIn ? (
     <Button asChild size="lg" className="w-full md:w-fit">
       <Link href="/dashboard">Dashboard</Link>

@@ -51,8 +51,7 @@ export function computeParkStatus(
       const openTotal = parseTimeToMinutes(schedule.open_time);
       const closeTotal = parseTimeToMinutes(schedule.close_time);
 
-      isScheduleOpenNow =
-        currentTotalMinutes >= openTotal && currentTotalMinutes < closeTotal;
+      isScheduleOpenNow = currentTotalMinutes >= openTotal && currentTotalMinutes < closeTotal;
     }
   }
 
@@ -78,12 +77,9 @@ export function computeParkStatus(
         const openTotal = parseTimeToMinutes(todayLog.custom_open_time);
         const closeTotal = parseTimeToMinutes(todayLog.custom_close_time);
 
-        isParkOpen =
-          currentTotalMinutes >= openTotal && currentTotalMinutes < closeTotal;
+        isParkOpen = currentTotalMinutes >= openTotal && currentTotalMinutes < closeTotal;
 
-        statusLabel = isParkOpen
-          ? "Beroperasi (Jadwal Khusus)"
-          : "Ditutup (Di Luar Jam Khusus)";
+        statusLabel = isParkOpen ? "Beroperasi (Jadwal Khusus)" : "Ditutup (Di Luar Jam Khusus)";
       }
       if (todayLog.reason_notice) {
         activeNotice = todayLog.reason_notice;
@@ -95,10 +91,7 @@ export function computeParkStatus(
   }
 
   const noticeItems = activeNotice
-    ? Array.from(
-        { length: Math.max(8, Math.ceil(180 / activeNotice.length)) },
-        () => activeNotice,
-      )
+    ? Array.from({ length: Math.max(8, Math.ceil(180 / activeNotice.length)) }, () => activeNotice)
     : [];
 
   return {
@@ -166,9 +159,7 @@ export async function getLiveStatus() {
   const todayStr = `${partMap.year}-${partMap.month}-${partMap.day}`;
 
   // Get WIB day of week (0 = Minggu, 1 = Senin, ... 6 = Sabtu)
-  const nowWib = new Date(
-    now.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }),
-  );
+  const nowWib = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Jakarta" }));
   const dayOfWeek = nowWib.getDay();
 
   const currentHour = parseInt(partMap.hour, 10) % 24;
@@ -176,10 +167,7 @@ export async function getLiveStatus() {
   const currentTotalMinutes = currentHour * 60 + currentMinute;
 
   // 2. Fetch cached DB data
-  const { schedule, todayLog } = await getCachedOperatingData(
-    dayOfWeek,
-    todayStr,
-  );
+  const { schedule, todayLog } = await getCachedOperatingData(dayOfWeek, todayStr);
 
   // 3. Compute status using pure computeParkStatus function
   return computeParkStatus(currentTotalMinutes, schedule, todayLog);

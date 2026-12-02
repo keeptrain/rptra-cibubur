@@ -9,7 +9,7 @@ export default function RptraIcon({ className }: { className?: string }) {
       variant="outline"
       className={cn("rounded-full border-none p-4 sm:p-6", className)}
     >
-      <TreesIcon className="text-primary size-8" />
+      <TreesIcon className="size-8 text-primary" />
     </Button>
   );
 }

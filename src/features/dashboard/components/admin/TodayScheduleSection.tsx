@@ -50,16 +50,12 @@ export default function TodayScheduleSection({
     <div className="space-y-4 border border-slate-200 bg-white p-4 px-5 text-left shadow-xs sm:p-5 sm:px-6">
       {/* CARD HEADER */}
       <div className="flex items-center gap-3 border-b border-slate-100 pb-3">
-        <span className="text-2xl font-black text-slate-900">
-          {items.length}
-        </span>
+        <span className="text-2xl font-black text-slate-900">{items.length}</span>
         <div>
-          <h3 className="text-xs font-black uppercase tracking-wider text-slate-900">
+          <h3 className="text-xs font-black tracking-wider text-slate-900 uppercase">
             AGENDA &amp; KUNJUNGAN HARI INI
           </h3>
-          <p className="text-xs font-semibold text-slate-400">
-            {todayDateStr}
-          </p>
+          <p className="text-xs font-semibold text-slate-400">{todayDateStr}</p>
         </div>
       </div>
 
@@ -84,12 +80,8 @@ export default function TodayScheduleSection({
                 </div>
 
                 <div className="flex flex-col gap-0.5">
-                  <h4 className="text-sm leading-snug font-bold text-slate-900">
-                    {item.title}
-                  </h4>
-                  <p className="text-xs font-medium text-slate-500">
-                    {item.organizer}
-                  </p>
+                  <h4 className="text-sm leading-snug font-bold text-slate-900">{item.title}</h4>
+                  <p className="text-xs font-medium text-slate-500">{item.organizer}</p>
                 </div>
               </div>
 

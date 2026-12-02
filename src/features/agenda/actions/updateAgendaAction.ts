@@ -8,7 +8,7 @@ import { ActionResult } from "./createAgendaAction";
 
 export async function updateAgendaAction(
   _prevState: ActionResult | null,
-  formData: FormData
+  formData: FormData,
 ): Promise<ActionResult> {
   const rawInput = {
     id: (formData.get("id") as string) || "",

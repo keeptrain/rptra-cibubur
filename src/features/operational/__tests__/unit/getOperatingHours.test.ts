@@ -47,8 +47,20 @@ describe("getOperatingHours", () => {
   describe("Good Path", () => {
     it("should return array of 7 regular operating hours sorted by day_of_week", async () => {
       const dummyHours = [
-        { day_of_week: 0, day_name: "Minggu", open_time: "06:00:00", close_time: "18:00:00", is_open: true },
-        { day_of_week: 1, day_name: "Senin", open_time: "06:00:00", close_time: "18:00:00", is_open: true },
+        {
+          day_of_week: 0,
+          day_name: "Minggu",
+          open_time: "06:00:00",
+          close_time: "18:00:00",
+          is_open: true,
+        },
+        {
+          day_of_week: 1,
+          day_name: "Senin",
+          open_time: "06:00:00",
+          close_time: "18:00:00",
+          is_open: true,
+        },
       ];
 
       mockSelect.mockResolvedValueOnce({

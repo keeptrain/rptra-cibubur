@@ -38,11 +38,7 @@ export default function GuestProposedActivityForm() {
 
   return (
     <>
-      <Button
-        variant="outline"
-        className="mx-4 mb-4 sm:hidden"
-        onClick={() => setShow(!show)}
-      >
+      <Button variant="outline" className="mx-4 mb-4 sm:hidden" onClick={() => setShow(!show)}>
         {show ? "Tutup Form" : "Ajukan Ide Kegiatan"}
       </Button>
       <div className={`${show ? "block" : "hidden"} sm:block`}>
@@ -51,9 +47,7 @@ export default function GuestProposedActivityForm() {
             <Alert className="border-green-200 bg-green-50 text-green-900">
               <CheckCircle2Icon />
               <AlertTitle>Berhasil mengajukan ide</AlertTitle>
-              <AlertDescription>
-                Terima kasih atas ide kegiatan yang Anda berikan!
-              </AlertDescription>
+              <AlertDescription>Terima kasih atas ide kegiatan yang Anda berikan!</AlertDescription>
             </Alert>
           )}
           {errors.length > 0 && (
@@ -69,11 +63,7 @@ export default function GuestProposedActivityForm() {
               </AlertDescription>
             </Alert>
           )}
-          <form
-            id="guest-activity"
-            onSubmit={handleSubmit}
-            className="space-y-4"
-          >
+          <form id="guest-activity" onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="guest_contact">Kontak *</Label>
               <Input
@@ -106,12 +96,7 @@ export default function GuestProposedActivityForm() {
           </form>
         </CardContent>
         <CardFooter className="mt-4">
-          <Button
-            form="guest-activity"
-            type="submit"
-            disabled={isLoading}
-            size="lg"
-          >
+          <Button form="guest-activity" type="submit" disabled={isLoading} size="lg">
             {isLoading ? "Mengirim..." : "Kirim Ide"}
           </Button>
         </CardFooter>

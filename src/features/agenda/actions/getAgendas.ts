@@ -2,14 +2,8 @@
 
 import * as v from "valibot";
 import { cookies } from "next/headers";
-import {
-  AgendaQueryParamsSchema,
-  ProtectedAgendaSearch,
-} from "../params/protectedAgendaParams";
-import {
-  getProtectedAgendasService,
-  ProtectedAgendaResult,
-} from "../services/getAgendaServices";
+import { AgendaQueryParamsSchema, ProtectedAgendaSearch } from "../params/protectedAgendaParams";
+import { getProtectedAgendasService, ProtectedAgendaResult } from "../services/getAgendaServices";
 
 /**
  * Server action daftar agenda protected.

@@ -1,10 +1,5 @@
 import Link from "next/link";
-import {
-  CalendarCheck,
-  CalendarDays,
-  UserCheck,
-  ArrowUpRight,
-} from "lucide-react";
+import { CalendarCheck, CalendarDays, UserCheck, ArrowUpRight } from "lucide-react";
 
 export default function DashboardMetrics() {
   const metrics = [

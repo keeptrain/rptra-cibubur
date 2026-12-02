@@ -9,9 +9,7 @@ export interface GuestActionResult {
   errors?: string[];
 }
 
-export async function submitGuestActivityAction(
-  formData: FormData,
-): Promise<GuestActionResult> {
+export async function submitGuestActivityAction(formData: FormData): Promise<GuestActionResult> {
   const guestContact = (formData.get("guest_contact") as string) || "";
   const description = (formData.get("description") as string) || "";
 
@@ -48,9 +46,7 @@ export async function submitGuestActivityAction(
   } catch (err) {
     return {
       success: false,
-      errors: [
-        err instanceof Error ? err.message : "Terjadi kesalahan pada server.",
-      ],
+      errors: [err instanceof Error ? err.message : "Terjadi kesalahan pada server."],
     };
   }
 }

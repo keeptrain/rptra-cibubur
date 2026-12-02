@@ -23,9 +23,7 @@ export default function PageHeader({
         </Link>
         <div>
           <h2 className="text-base font-bold text-slate-900">{title}</h2>
-          {description ? (
-            <p className="text-xs font-medium text-slate-500">{description}</p>
-          ) : null}
+          {description ? <p className="text-xs font-medium text-slate-500">{description}</p> : null}
         </div>
       </div>
     </header>

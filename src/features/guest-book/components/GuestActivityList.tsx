@@ -39,7 +39,7 @@ export default async function GuestActivityList() {
       </CardHeader>
       <CardContent className="space-y-3">
         {ideas.length === 0 ? (
-          <p className="text-muted-foreground py-6 text-center text-xs">
+          <p className="py-6 text-center text-xs text-muted-foreground">
             Belum ada usulan kegiatan dari warga. Jadilah yang pertama!
           </p>
         ) : (
@@ -49,13 +49,11 @@ export default async function GuestActivityList() {
                 <Badge variant="outline" className="mt-1">
                   oleh {anon(item.guestContact)}{" "}
                 </Badge>
-                <span className="text-muted-foreground shrink-0 text-xs">
+                <span className="shrink-0 text-xs text-muted-foreground">
                   {timeAgo(item.createdAt)}
                 </span>
               </div>
-              <p className="text-muted-foreground text-sm">
-                {item.description}
-              </p>
+              <p className="text-sm text-muted-foreground">{item.description}</p>
             </div>
           ))
         )}

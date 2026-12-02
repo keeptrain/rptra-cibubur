@@ -1,10 +1,5 @@
 import { Button } from "@/components/ui/button";
-import {
-  CalendarIcon,
-  CheckCheckIcon,
-  ClipboardClockIcon,
-  LucideIcon,
-} from "lucide-react";
+import { CalendarIcon, CheckCheckIcon, ClipboardClockIcon, LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ProtectedAgendaSearch } from "../../params/protectedAgendaParams";
 import { cn } from "@/lib/utils";
@@ -44,11 +39,7 @@ interface AgendaFilterTabsProps {
   counts: AgendaTabCounts;
 }
 
-export default function AgendaFilterTabs({
-  isAdmin,
-  searchParams,
-  counts,
-}: AgendaFilterTabsProps) {
+export default function AgendaFilterTabs({ isAdmin, searchParams, counts }: AgendaFilterTabsProps) {
   const { tab: currentTab } = searchParams;
   const tabs = [
     ...BASE_TABS,
@@ -81,27 +72,12 @@ export default function AgendaFilterTabs({
               scroll={false}
               aria-current={isActive ? "page" : undefined}
             >
-              <t.icon
-                className={cn(
-                  "mr-4 size-6",
-                  !isActive && "text-muted-foreground",
-                )}
-              />
+              <t.icon className={cn("mr-4 size-6", !isActive && "text-muted-foreground")} />
               <div className="flex flex-col items-start">
-                <span
-                  className={cn(
-                    "font-base text-xl",
-                    !isActive && "text-muted-foreground",
-                  )}
-                >
+                <span className={cn("font-base text-xl", !isActive && "text-muted-foreground")}>
                   {counts[t.key] ?? 0}
                 </span>
-                <span
-                  className={cn(
-                    "text-sm",
-                    !isActive && "text-muted-foreground",
-                  )}
-                >
+                <span className={cn("text-sm", !isActive && "text-muted-foreground")}>
                   {t.label}
                 </span>
               </div>

@@ -13,9 +13,7 @@ export default function SocialFollowSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-4 rounded-none py-4 sm:flex-row sm:py-6">
           <h2 className="flex items-center gap-4 text-2xl font-semibold tracking-tight sm:text-3xl">
-            <span className="text-accent border-accent border-b-2 pb-1">
-              Ikuti Kami
-            </span>
+            <span className="border-b-2 border-accent pb-1 text-accent">Ikuti Kami</span>
             <ArrowUpRightIcon className="text-accent" />
           </h2>
 
@@ -24,7 +22,7 @@ export default function SocialFollowSection() {
               <Button
                 key={s.label}
                 asChild
-                className="bg-accent h-10 rounded-full px-4 text-xs font-bold tracking-widest text-black uppercase hover:bg-[#E5FF00]/90 sm:h-12 sm:px-5"
+                className="h-10 rounded-full bg-accent px-4 text-xs font-bold tracking-widest text-black uppercase hover:bg-[#E5FF00]/90 sm:h-12 sm:px-5"
               >
                 <a href={s.href} target="_blank" rel="noreferrer">
                   {s.label}

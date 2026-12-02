@@ -16,9 +16,7 @@ export interface DetailAgendaItem {
   attendeeCount?: number;
 }
 
-export async function getAgendaById(
-  idOrSlug: string,
-): Promise<DetailAgendaItem | null> {
+export async function getAgendaById(idOrSlug: string): Promise<DetailAgendaItem | null> {
   if (!idOrSlug) return null;
 
   try {

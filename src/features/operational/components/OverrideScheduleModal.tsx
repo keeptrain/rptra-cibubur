@@ -26,10 +26,7 @@ export default function OverrideScheduleModal({
     isError: boolean;
   } | null>(null);
 
-  const handleTimeChange = (
-    field: "customOpenTime" | "customCloseTime",
-    value: string,
-  ) => {
+  const handleTimeChange = (field: "customOpenTime" | "customCloseTime", value: string) => {
     let cleanVal = value.replace(/[^0-9:]/g, "");
     if (cleanVal.length === 2 && !cleanVal.includes(":")) {
       cleanVal = `${cleanVal}:`;
@@ -86,11 +83,11 @@ export default function OverrideScheduleModal({
   if (!isOpen) return null;
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-4 text-left">
+    <div className="space-y-4 rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-left">
       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
         <div className="flex items-center gap-2">
           <Calendar className="size-4.5 text-emerald-600" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+          <h3 className="text-xs font-bold tracking-wider text-slate-900 uppercase">
             FORM OVERRIDE JADWAL OPERASIONAL
           </h3>
         </div>
@@ -123,10 +120,7 @@ export default function OverrideScheduleModal({
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* TANGGAL OVERRIDE */}
         <div className="space-y-1">
-          <label
-            htmlFor="overrideDate"
-            className="block text-xs font-bold text-slate-700"
-          >
+          <label htmlFor="overrideDate" className="block text-xs font-bold text-slate-700">
             Pilih Tanggal Pengecualian:
           </label>
           <input
@@ -141,9 +135,7 @@ export default function OverrideScheduleModal({
 
         {/* MODE OVERRIDE (3 RADIO CARDS) */}
         <div className="space-y-2">
-          <label className="block text-xs font-bold text-slate-700">
-            Pilih Mode Override:
-          </label>
+          <label className="block text-xs font-bold text-slate-700">Pilih Mode Override:</label>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
             {/* MODE 1: CLOSED */}
             <label
@@ -154,9 +146,7 @@ export default function OverrideScheduleModal({
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-rose-700">
-                  1. Full Closed
-                </span>
+                <span className="text-xs font-bold text-rose-700">1. Full Closed</span>
                 <input
                   type="radio"
                   name="status"
@@ -180,9 +170,7 @@ export default function OverrideScheduleModal({
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-800">
-                  2. Custom Hours
-                </span>
+                <span className="text-xs font-bold text-amber-800">2. Custom Hours</span>
                 <input
                   type="radio"
                   name="status"
@@ -206,9 +194,7 @@ export default function OverrideScheduleModal({
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-emerald-800">
-                  3. Force Open
-                </span>
+                <span className="text-xs font-bold text-emerald-800">3. Force Open</span>
                 <input
                   type="radio"
                   name="status"
@@ -229,18 +215,14 @@ export default function OverrideScheduleModal({
         {status === "MODIFIED" && (
           <div className="flex flex-wrap items-center gap-3 rounded-xl border border-amber-200 bg-amber-50/40 p-3">
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-amber-900">
-                Jam Buka:
-              </span>
+              <span className="text-xs font-bold text-amber-900">Jam Buka:</span>
               <input
                 type="text"
                 maxLength={5}
                 placeholder="08:00"
                 required
                 value={customOpenTime}
-                onChange={(e) =>
-                  handleTimeChange("customOpenTime", e.target.value)
-                }
+                onChange={(e) => handleTimeChange("customOpenTime", e.target.value)}
                 className="w-16 rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-center text-xs font-bold text-slate-900 outline-none"
               />
             </div>
@@ -248,18 +230,14 @@ export default function OverrideScheduleModal({
             <span className="text-xs font-bold text-amber-900">s/d</span>
 
             <div className="flex items-center gap-1.5">
-              <span className="text-xs font-bold text-amber-900">
-                Jam Tutup:
-              </span>
+              <span className="text-xs font-bold text-amber-900">Jam Tutup:</span>
               <input
                 type="text"
                 maxLength={5}
                 placeholder="13:00"
                 required
                 value={customCloseTime}
-                onChange={(e) =>
-                  handleTimeChange("customCloseTime", e.target.value)
-                }
+                onChange={(e) => handleTimeChange("customCloseTime", e.target.value)}
                 className="w-16 rounded-lg border border-amber-300 bg-white px-2.5 py-1 text-center text-xs font-bold text-slate-900 outline-none"
               />
             </div>
@@ -271,14 +249,9 @@ export default function OverrideScheduleModal({
         {/* REASON NOTICE INPUT (MANDATORY FOR CLOSED, OPTIONAL FOR MODIFIED) */}
         {(status === "CLOSED" || status === "MODIFIED") && (
           <div className="space-y-1">
-            <label
-              htmlFor="reasonNotice"
-              className="block text-xs font-bold text-slate-700"
-            >
+            <label htmlFor="reasonNotice" className="block text-xs font-bold text-slate-700">
               Catatan / Teks Pengumuman Running Marquee:
-              {status === "CLOSED" && (
-                <span className="text-rose-500">* (Wajib)</span>
-              )}
+              {status === "CLOSED" && <span className="text-rose-500">* (Wajib)</span>}
             </label>
             <input
               type="text"

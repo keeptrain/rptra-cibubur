@@ -5,10 +5,7 @@ import { Button } from "@/components/ui/button";
 import EmailStep from "./EmailStep";
 import OtpStep from "./OtpStep";
 import { STATIC_ENV } from "@/lib/static-env";
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/components/ui/native-select";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 
 export default function LoginForm() {
   const [step, setStep] = useState<"email" | "otp">("email");
@@ -58,10 +55,7 @@ export default function LoginForm() {
       <div className="p-6 sm:p-8">
         {step === "email" ? (
           <>
-            <EmailStep
-              defaultEmail={email}
-              onSuccessNext={handleEmailSuccessNext}
-            />
+            <EmailStep defaultEmail={email} onSuccessNext={handleEmailSuccessNext} />
             {!STATIC_ENV.isProduction && (
               <NativeSelect
                 className="mt-6 w-full"
@@ -71,12 +65,8 @@ export default function LoginForm() {
                 <NativeSelectOption value="" disabled>
                   Pilih user
                 </NativeSelectOption>
-                <NativeSelectOption value="admin@gmail.com">
-                  Admin
-                </NativeSelectOption>
-                <NativeSelectOption value="cgilang02@gmail.com">
-                  User
-                </NativeSelectOption>
+                <NativeSelectOption value="admin@gmail.com">Admin</NativeSelectOption>
+                <NativeSelectOption value="cgilang02@gmail.com">User</NativeSelectOption>
               </NativeSelect>
             )}
           </>

@@ -2,13 +2,7 @@
 
 import { useState } from "react";
 import { CheckCircle2, ArrowRight } from "lucide-react";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
@@ -74,14 +68,12 @@ export default function VisitForm() {
           </div>
           <div className="space-y-1">
             <h3 className="text-lg font-semibold">Pengajuan Berhasil</h3>
-            <p className="text-muted-foreground text-sm">
+            <p className="text-sm text-muted-foreground">
               Bukti pendaftaran dikirim ke{" "}
-              <span className="text-foreground font-medium">
-                {formData.email}
-              </span>
+              <span className="font-medium text-foreground">{formData.email}</span>
             </p>
           </div>
-          <Card className="bg-muted/50 w-full text-left">
+          <Card className="w-full bg-muted/50 text-left">
             <CardContent className="space-y-2 p-4 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Pemohon</span>
@@ -96,9 +88,7 @@ export default function VisitForm() {
                 <span className="font-medium">{formData.date}</span>
               </div>
               {formData.purposeNotes && (
-                <p className="text-muted-foreground pt-2">
-                  {formData.purposeNotes}
-                </p>
+                <p className="pt-2 text-muted-foreground">{formData.purposeNotes}</p>
               )}
               <div className="flex justify-between border-t pt-2">
                 <span className="text-muted-foreground">Biaya</span>
@@ -141,9 +131,7 @@ export default function VisitForm() {
                 required
                 placeholder="nama"
                 value={formData.name}
-                onChange={(e) =>
-                  setFormData({ ...formData, name: e.target.value })
-                }
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
               />
             </div>
             <div className="space-y-2">
@@ -153,9 +141,7 @@ export default function VisitForm() {
                 type="date"
                 required
                 value={formData.date}
-                onChange={(e) =>
-                  setFormData({ ...formData, date: e.target.value })
-                }
+                onChange={(e) => setFormData({ ...formData, date: e.target.value })}
               />
             </div>
           </div>
@@ -172,9 +158,7 @@ export default function VisitForm() {
                 onChange={(e) => handleEmailChange(e.target.value)}
                 aria-invalid={!!emailError}
               />
-              {emailError && (
-                <p className="text-destructive text-xs">{emailError}</p>
-              )}
+              {emailError && <p className="text-xs text-destructive">{emailError}</p>}
             </div>
             <div className="space-y-2">
               <Label htmlFor="phone">No. WhatsApp *</Label>
@@ -187,9 +171,7 @@ export default function VisitForm() {
                 onChange={(e) => handlePhoneChange(e.target.value)}
                 aria-invalid={!!phoneError}
               />
-              {phoneError && (
-                <p className="text-destructive text-xs">{phoneError}</p>
-              )}
+              {phoneError && <p className="text-xs text-destructive">{phoneError}</p>}
             </div>
           </div>
 
@@ -200,17 +182,11 @@ export default function VisitForm() {
               rows={3}
               placeholder="Instansi, jumlah rombongan, keperluan (opsional)"
               value={formData.purposeNotes}
-              onChange={(e) =>
-                setFormData({ ...formData, purposeNotes: e.target.value })
-              }
+              onChange={(e) => setFormData({ ...formData, purposeNotes: e.target.value })}
             />
           </div>
 
-          <Button
-            type="submit"
-            disabled={isLoading || !!emailError}
-            className="flex"
-          >
+          <Button type="submit" disabled={isLoading || !!emailError} className="flex">
             {isLoading ? "Mengirim..." : "Kirim Rencana Kunjungan"}
           </Button>
         </form>

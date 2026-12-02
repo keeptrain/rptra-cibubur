@@ -2,11 +2,7 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/features/auth/lib/getUser";
 import ProtectedBottomNav from "@/features/dashboard/components/ProtectedBottomNav";
 
-export default async function ProtectedLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function ProtectedLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
 
   if (!user) {

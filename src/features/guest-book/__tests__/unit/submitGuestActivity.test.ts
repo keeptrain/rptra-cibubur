@@ -68,10 +68,7 @@ describe("Guest Activity Suggestion Feature Unit Tests", () => {
     it("should successfully submit guest activity suggestion with valid inputs", async () => {
       const formData = new FormData();
       formData.set("guest_contact", "081234567890");
-      formData.set(
-        "description",
-        "Workshop pembuatan pupuk kompos dari dedaunan kering RPTRA",
-      );
+      formData.set("description", "Workshop pembuatan pupuk kompos dari dedaunan kering RPTRA");
 
       const result = await submitGuestActivityAction(formData);
 

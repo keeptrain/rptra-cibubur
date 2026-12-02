@@ -8,5 +8,4 @@ export const createAnonClient = () => anonClient(supabaseUrl!, supabaseKey!);
 
 export type SupabaseAnonClient = ReturnType<typeof createAnonClient>;
 
-export const createClient = () =>
-  createBrowserClient(supabaseUrl!, supabaseKey!);
+export const createClient = () => createBrowserClient(supabaseUrl!, supabaseKey!);

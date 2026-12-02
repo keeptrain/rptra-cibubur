@@ -6,8 +6,7 @@ import Link from "next/link";
 import CloseParkForm from "./admin/CloseParkForm";
 
 export default async function DashboardAdminSection() {
-  const { isOpen, statusLabel, isEmergencyClosed, operatingHours } =
-    await getLiveStatus();
+  const { isOpen, statusLabel, isEmergencyClosed, operatingHours } = await getLiveStatus();
 
   return (
     <div className="space-y-5">
@@ -29,9 +28,7 @@ export default async function DashboardAdminSection() {
           <div className="flex flex-wrap items-center gap-3">
             <div
               className={`w-fit rounded-2xl px-4 py-1 text-xs font-semibold ${
-                isOpen
-                  ? "bg-emerald-100 text-emerald-800"
-                  : "bg-rose-100 text-rose-800"
+                isOpen ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
               }`}
             >
               {statusLabel}

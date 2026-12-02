@@ -15,9 +15,7 @@ export interface DashboardUserAgendaItem {
   attendeeCount: number;
 }
 
-export async function getDashboardUserAgendas(): Promise<
-  DashboardUserAgendaItem[]
-> {
+export async function getDashboardUserAgendas(): Promise<DashboardUserAgendaItem[]> {
   const cookieStore = await cookies();
   const supabase = await createClient(cookieStore);
   const wibDate = getCurrentWibDateDetails();
@@ -51,12 +49,13 @@ export async function getDashboardUserAgendas(): Promise<
   const attendingSet = new Set(attendingIds);
 
   return dbAgendas.map((agenda) => {
-    const formattedDate = new Date(
-      `${agenda.event_date}T00:00:00+07:00`,
-    ).toLocaleDateString("id-ID", {
-      day: "2-digit",
-      month: "short",
-    });
+    const formattedDate = new Date(`${agenda.event_date}T00:00:00+07:00`).toLocaleDateString(
+      "id-ID",
+      {
+        day: "2-digit",
+        month: "short",
+      },
+    );
 
     return {
       id: agenda.id,

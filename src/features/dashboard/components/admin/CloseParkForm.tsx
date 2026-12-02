@@ -1,13 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import {
-  AlertCircle,
-  Unlock,
-  ArrowRight,
-  SquareXIcon,
-  Info,
-} from "lucide-react";
+import { AlertCircle, Unlock, ArrowRight, SquareXIcon, Info } from "lucide-react";
 import { useClosePark } from "../../hooks/useClosePark";
 import { useReopenPark } from "../../hooks/useReopenPark";
 
@@ -16,10 +10,7 @@ interface CloseParkFormProps {
   isEmergencyClosed?: boolean;
 }
 
-export default function CloseParkForm({
-  isOpen,
-  isEmergencyClosed = false,
-}: CloseParkFormProps) {
+export default function CloseParkForm({ isOpen, isEmergencyClosed = false }: CloseParkFormProps) {
   const {
     isFormOpen,
     setIsFormOpen,
@@ -30,11 +21,7 @@ export default function CloseParkForm({
     handleClosePark,
   } = useClosePark();
 
-  const {
-    isLoading: isReopening,
-    message: reopenMessage,
-    handleReopenPark,
-  } = useReopenPark();
+  const { isLoading: isReopening, message: reopenMessage, handleReopenPark } = useReopenPark();
 
   const displayMessage = closeMessage || reopenMessage;
   const isLoading = isClosing || isReopening;
@@ -73,16 +60,12 @@ export default function CloseParkForm({
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-emerald-700 disabled:opacity-50 sm:w-auto"
           >
             <Unlock className="size-3.5" />
-            {isReopening
-              ? "Memproses..."
-              : "Buka Kembali (Batalkan Penutupan Darurat)"}
+            {isReopening ? "Memproses..." : "Buka Kembali (Batalkan Penutupan Darurat)"}
           </button>
         ) : (
           <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 p-2.5 px-3 text-xs font-medium text-slate-600">
             <Info className="size-4 shrink-0 text-slate-400" />
-            <span>
-              Taman saat ini tutup otomatis sesuai jam operasional harian.
-            </span>
+            <span>Taman saat ini tutup otomatis sesuai jam operasional harian.</span>
             <Link
               href="/jam-operasional"
               className="inline-flex items-center gap-1 font-bold text-emerald-600 underline hover:text-emerald-700"
@@ -101,10 +84,7 @@ export default function CloseParkForm({
           className="space-y-3 rounded-xl border border-slate-200 bg-slate-50/80 p-4 text-left"
         >
           <div className="space-y-1">
-            <label
-              htmlFor="reason"
-              className="block text-xs font-semibold text-slate-700"
-            >
+            <label htmlFor="reason" className="block text-xs font-semibold text-slate-700">
               Alasan Penutupan Darurat / Teks Pengumuman Marquee:
             </label>
             <input

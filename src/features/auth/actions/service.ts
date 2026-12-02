@@ -11,8 +11,7 @@ export async function verifyOtp(
 ) {
   const { email, otp } = data;
 
-  if (!cookieStore)
-    throw new Error("Cookie store required for OTP verification");
+  if (!cookieStore) throw new Error("Cookie store required for OTP verification");
 
   const supabase = await createClient(cookieStore);
 
@@ -47,10 +46,7 @@ export async function sendingOtp(
   return "OTP terkirim.";
 }
 
-async function adminBypassLogin(
-  email: string,
-  cookieStore: Awaited<ReturnType<typeof cookies>>,
-) {
+async function adminBypassLogin(email: string, cookieStore: Awaited<ReturnType<typeof cookies>>) {
   const client = createAdminClient();
 
   const { data, error } = await client.auth.admin.generateLink({

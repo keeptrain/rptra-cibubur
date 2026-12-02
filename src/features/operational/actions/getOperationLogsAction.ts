@@ -20,7 +20,10 @@ export interface GetOperationLogsResponse {
   currentPage: number;
 }
 
-export async function getOperationLogsAction(page = 1, pageSize = 10): Promise<GetOperationLogsResponse> {
+export async function getOperationLogsAction(
+  page = 1,
+  pageSize = 10,
+): Promise<GetOperationLogsResponse> {
   try {
     const cookieStore = await cookies();
     const supabase = await createClient(cookieStore);

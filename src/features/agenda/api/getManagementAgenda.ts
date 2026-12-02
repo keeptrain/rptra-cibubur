@@ -75,8 +75,7 @@ export async function getManagementAgenda(
 
       attendances?.forEach((row) => {
         if (row.agenda_id) {
-          attendanceCounts[row.agenda_id] =
-            (attendanceCounts[row.agenda_id] || 0) + 1;
+          attendanceCounts[row.agenda_id] = (attendanceCounts[row.agenda_id] || 0) + 1;
         }
       });
     }
@@ -104,8 +103,7 @@ export async function getManagementAgenda(
   });
 
   const filteredAgendas = monthYearAgendas.filter((item) => {
-    const matchesStatus =
-      targetStatus === "ALL" ? true : item.status === targetStatus;
+    const matchesStatus = targetStatus === "ALL" ? true : item.status === targetStatus;
 
     const matchesSearch =
       targetQuery === "" ||
@@ -126,8 +124,7 @@ export async function getManagementAgenda(
 
     attendances?.forEach((row) => {
       if (row.agenda_id) {
-        attendanceCounts[row.agenda_id] =
-          (attendanceCounts[row.agenda_id] || 0) + 1;
+        attendanceCounts[row.agenda_id] = (attendanceCounts[row.agenda_id] || 0) + 1;
       }
     });
   }

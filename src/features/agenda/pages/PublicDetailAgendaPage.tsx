@@ -8,9 +8,7 @@ interface PublicDetailAgendaPageProps {
   params: Promise<{ slug: string }>;
 }
 
-export default async function PublicDetailAgendaPage({
-  params,
-}: PublicDetailAgendaPageProps) {
+export default async function PublicDetailAgendaPage({ params }: PublicDetailAgendaPageProps) {
   const { slug } = await params;
   return (
     <MainContainer>

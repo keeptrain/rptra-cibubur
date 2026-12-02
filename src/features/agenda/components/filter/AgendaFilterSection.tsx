@@ -16,11 +16,7 @@ export default function AgendaFilterSection({
   return (
     <>
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-        <AgendaFilterTabs
-          isAdmin={isAdmin}
-          searchParams={searchParams}
-          counts={counts}
-        />
+        <AgendaFilterTabs isAdmin={isAdmin} searchParams={searchParams} counts={counts} />
       </div>
       <div className="mt-6">
         <AgendaFilterSearchAndSelectors searchParams={searchParams} />

@@ -42,9 +42,7 @@ vi.mock("@/lib/supabase/server", () => ({
                 maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
               })),
               order: vi.fn().mockResolvedValue({
-                data: [
-                  { id: "att-1", user_id: "user-1", created_at: "2026-09-02T10:00:00Z" },
-                ],
+                data: [{ id: "att-1", user_id: "user-1", created_at: "2026-09-02T10:00:00Z" }],
                 error: null,
               }),
             })),
@@ -60,14 +58,8 @@ vi.mock("@/lib/supabase/server", () => ({
   })),
 }));
 
-import {
-  toggleAttendanceAction,
-  getAgendaAttendeesAction,
-} from "../../actions/attendingAction";
-import {
-  joinAgendaAttendanceService,
-  leaveAgendaAttendanceService,
-} from "../../actions/_services";
+import { toggleAttendanceAction, getAgendaAttendeesAction } from "../../actions/attendingAction";
+import { joinAgendaAttendanceService, leaveAgendaAttendanceService } from "../../actions/_services";
 
 describe("Agenda Attendance Feature Unit Tests", () => {
   beforeEach(() => {
@@ -87,9 +79,9 @@ describe("Agenda Attendance Feature Unit Tests", () => {
         error: new Error("Not logged in"),
       });
 
-      await expect(
-        joinAgendaAttendanceService("agenda-1", {} as any),
-      ).rejects.toThrow("Sesi otentikasi tidak ditemukan");
+      await expect(joinAgendaAttendanceService("agenda-1", {} as any)).rejects.toThrow(
+        "Sesi otentikasi tidak ditemukan",
+      );
     });
 
     it("should reject leave attendance service if user is not authenticated", async () => {
@@ -98,9 +90,9 @@ describe("Agenda Attendance Feature Unit Tests", () => {
         error: new Error("Not logged in"),
       });
 
-      await expect(
-        leaveAgendaAttendanceService("agenda-1", {} as any),
-      ).rejects.toThrow("Sesi otentikasi tidak ditemukan");
+      await expect(leaveAgendaAttendanceService("agenda-1", {} as any)).rejects.toThrow(
+        "Sesi otentikasi tidak ditemukan",
+      );
     });
 
     it("should reject getAgendaAttendeesAction if non-admin user requests", async () => {

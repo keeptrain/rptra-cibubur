@@ -12,19 +12,7 @@ let responseQueue: unknown[] = [];
 
 function makeBuilder(): Record<string, unknown> {
   const builder: Record<string, unknown> = {};
-  const methods = [
-    "select",
-    "is",
-    "eq",
-    "gte",
-    "lt",
-    "lte",
-    "or",
-    "order",
-    "range",
-    "limit",
-    "in",
-  ];
+  const methods = ["select", "is", "eq", "gte", "lt", "lte", "or", "order", "range", "limit", "in"];
   methods.forEach((m) => {
     builder[m] = vi.fn((...args: unknown[]) => {
       calls.push({ method: m, args });
@@ -32,9 +20,7 @@ function makeBuilder(): Record<string, unknown> {
     });
   });
   builder.then = (resolve: (v: unknown) => unknown) =>
-    Promise.resolve(
-      responseQueue.shift() ?? { data: [], error: null, count: 0 },
-    ).then(resolve);
+    Promise.resolve(responseQueue.shift() ?? { data: [], error: null, count: 0 }).then(resolve);
   return builder;
 }
 
@@ -98,9 +84,9 @@ describe("getAgendas", () => {
       { data: [], error: null },
       { data: null, error: { message: "DB down" } },
     ];
-    await expect(
-      getAgendas({ tab: "all", q: "", month: "", year: "", page: "1" }),
-    ).rejects.toThrow("Gagal memuat agenda: DB down");
+    await expect(getAgendas({ tab: "all", q: "", month: "", year: "", page: "1" })).rejects.toThrow(
+      "Gagal memuat agenda: DB down",
+    );
   });
 
   it("should filter upcoming with status and paginate 10 per page", async () => {
@@ -112,9 +98,7 @@ describe("getAgendas", () => {
       { data: [], error: null },
       { data: [item], error: null },
     ];
-    const result = await getAgendas(
-      { tab: "upcoming", q: "", month: "", year: "", page: "1" },
-    );
+    const result = await getAgendas({ tab: "upcoming", q: "", month: "", year: "", page: "1" });
     expect(result.items).toHaveLength(1);
     expect(result.total).toBe(3);
     expect(result.counts).toMatchObject({ all: 5, upcoming: 3, completed: 2 });
@@ -136,9 +120,7 @@ describe("getAgendas", () => {
       { count: 0, error: null },
       { data: [pastCandidate(), future], error: null },
     ];
-    const result = await getAgendas(
-      { tab: "pending", q: "", month: "", year: "", page: "1" },
-    );
+    const result = await getAgendas({ tab: "pending", q: "", month: "", year: "", page: "1" });
     expect(result.items.map((i) => i.id)).toEqual(["past-1"]);
     expect(result.total).toBe(1);
     expect(result.counts.pending).toBe(1);
@@ -151,9 +133,7 @@ describe("getAgendas", () => {
       { count: 0, error: null },
       { data: [], error: null },
     ];
-    const result = await getAgendas(
-      { tab: "followed", q: "", month: "", year: "", page: "1" },
-    );
+    const result = await getAgendas({ tab: "followed", q: "", month: "", year: "", page: "1" });
     expect(result.items).toEqual([]);
     expect(result.total).toBe(0);
   });

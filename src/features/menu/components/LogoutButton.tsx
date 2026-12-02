@@ -17,12 +17,7 @@ export default function LogoutButton() {
   };
 
   return (
-    <Button
-      disabled={isLoggingOut}
-      onClick={handleLogout}
-      size="sm"
-      variant="destructive"
-    >
+    <Button disabled={isLoggingOut} onClick={handleLogout} size="sm" variant="destructive">
       {isLoggingOut ? (
         <div className="flex items-center gap-2">
           <Spinner />

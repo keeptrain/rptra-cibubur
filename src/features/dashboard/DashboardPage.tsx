@@ -21,10 +21,8 @@ export default async function DashboardPage() {
 
           {/* Welcome — tanpa header, hanya greeting */}
           <div>
-            <h2 className="text-base font-semibold sm:text-lg">
-              Selamat datang kembali
-            </h2>
-            <p className="text-muted-foreground text-xs sm:text-sm">
+            <h2 className="text-base font-semibold sm:text-lg">Selamat datang kembali</h2>
+            <p className="text-xs text-muted-foreground sm:text-sm">
               Kelola kunjungan dan agenda RPTRA Cibubur Anda di sini.
             </p>
           </div>

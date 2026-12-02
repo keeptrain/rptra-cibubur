@@ -11,12 +11,10 @@ export default function LoginPage() {
           <Link href={"/"} className="mx-auto flex w-fit justify-center">
             <RptraIcon />
           </Link>
-          <h1 className="text-1xl font-medium tracking-tight sm:text-2xl">
-            Masuk
-          </h1>
+          <h1 className="text-1xl font-medium tracking-tight sm:text-2xl">Masuk</h1>
           <p className="mx-auto max-w-xs text-sm leading-relaxed text-zinc-600">
-            Masukkan email Anda, kami kirimkan kode OTP. Belum punya akun pun
-            tidak masalah — akunya dibuat otomatis.
+            Masukkan email Anda, kami kirimkan kode OTP. Belum punya akun pun tidak masalah — akunya
+            dibuat otomatis.
           </p>
         </div>
 

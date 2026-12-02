@@ -18,8 +18,8 @@ export default function LandingFooter() {
             />
             <div className="flex-1 rounded-xl border border-white/10 bg-white/4 p-3">
               <p className="text-xs leading-relaxed font-medium text-neutral-100 italic">
-                “Taman bukan sekadar ruang hijau, tapi ruang tumbuh — tempat
-                anak tertawa, warga saling sapa, dan harapan disemai bersama.”
+                “Taman bukan sekadar ruang hijau, tapi ruang tumbuh — tempat anak tertawa, warga
+                saling sapa, dan harapan disemai bersama.”
               </p>
             </div>
           </div>
@@ -31,9 +31,8 @@ export default function LandingFooter() {
                 RPTRA CIBUBUR
               </span>
               <p className="mt-3 max-w-md text-xs leading-relaxed font-medium text-white/70">
-                Ruang Publik Terpadu Ramah Anak Kelurahan Cibubur, Jakarta
-                Timur. Sarana interaksi warga, arena bermain ramah anak, dan
-                tempat kegiatan sosial 100% bebas biaya.
+                Ruang Publik Terpadu Ramah Anak Kelurahan Cibubur, Jakarta Timur. Sarana interaksi
+                warga, arena bermain ramah anak, dan tempat kegiatan sosial 100% bebas biaya.
               </p>
             </div>
 
@@ -42,8 +41,7 @@ export default function LandingFooter() {
               {/* Column 1: Instansi Terkait */}
               <div className="space-y-3">
                 <h4 className="flex items-center gap-1 text-xs font-extrabold tracking-wider text-white uppercase">
-                  INSTANSI TERKAIT{" "}
-                  <ArrowUpRight className="size-3.5 text-neutral-100" />
+                  INSTANSI TERKAIT <ArrowUpRight className="size-3.5 text-neutral-100" />
                 </h4>
                 <ul className="space-y-2 text-xs font-medium text-white/70">
                   <li>
@@ -81,12 +79,10 @@ export default function LandingFooter() {
                 </h4>
                 <ul className="space-y-2 text-xs font-medium text-white">
                   <li className="flex items-center gap-2">
-                    <Phone className="size-3.5 text-neutral-100" /> +62
-                    812-3456-7890
+                    <Phone className="size-3.5 text-neutral-100" /> +62 812-3456-7890
                   </li>
                   <li className="flex items-center gap-2">
-                    <Mail className="size-3.5 text-neutral-100" />{" "}
-                    rptra.cibubur@jakarta.go.id
+                    <Mail className="size-3.5 text-neutral-100" /> rptra.cibubur@jakarta.go.id
                   </li>
                 </ul>
               </div>

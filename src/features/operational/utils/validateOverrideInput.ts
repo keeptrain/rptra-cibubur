@@ -14,20 +14,14 @@ export function validateOverrideInput(input: CreateOverrideInput): {
     return { isValid: false, message: "Tanggal override wajib diisi." };
   }
 
-  if (
-    input.status === "CLOSED" &&
-    (!input.reasonNotice || !input.reasonNotice.trim())
-  ) {
+  if (input.status === "CLOSED" && (!input.reasonNotice || !input.reasonNotice.trim())) {
     return {
       isValid: false,
       message: "Alasan penutupan wajib diisi untuk status CLOSED.",
     };
   }
 
-  if (
-    input.status === "MODIFIED" &&
-    (!input.customOpenTime || !input.customCloseTime)
-  ) {
+  if (input.status === "MODIFIED" && (!input.customOpenTime || !input.customCloseTime)) {
     return {
       isValid: false,
       message: "Jam buka & jam tutup khusus wajib diisi untuk status MODIFIED.",

@@ -26,7 +26,7 @@ export default function LandingNavLink({ link }: LandingNavLinkProps) {
       className={cn(
         "max-sm:w-full",
         isActive &&
-          "max-sm:border-input max-sm:bg-background max-sm:text-foreground max-sm:hover:bg-accent max-sm:hover:text-accent-foreground max-sm:border",
+          "max-sm:border max-sm:border-input max-sm:bg-background max-sm:text-foreground max-sm:hover:bg-accent max-sm:hover:text-accent-foreground",
       )}
     >
       <Link href={href}>

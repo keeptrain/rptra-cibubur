@@ -11,9 +11,7 @@ export default function EventCard({ item }: EventCardProps) {
   return (
     <article
       className={`flex flex-col justify-between rounded-xl border bg-white p-4 shadow-2xs transition-all ${
-        item.isOngoing
-          ? "border-lime-500"
-          : "border-slate-200 hover:border-slate-300"
+        item.isOngoing ? "border-lime-500" : "border-slate-200 hover:border-slate-300"
       }`}
     >
       <div className="space-y-3">
@@ -72,7 +70,7 @@ export default function EventCard({ item }: EventCardProps) {
           {item.attendeeCount !== undefined ? (
             <>
               <span>|</span>
-              <span className="flex items-center gap-1 text-emerald-600 font-semibold">
+              <span className="flex items-center gap-1 font-semibold text-emerald-600">
                 <Users className="size-3.5 shrink-0" />
                 {item.attendeeCount} Hadir
               </span>

@@ -21,9 +21,7 @@ export interface AttendanceActionResult {
 /**
  * Server action to toggle attendance (Join or Leave)
  */
-export async function toggleAttendanceAction(
-  agendaId: string,
-): Promise<AttendanceActionResult> {
+export async function toggleAttendanceAction(agendaId: string): Promise<AttendanceActionResult> {
   if (!agendaId || typeof agendaId !== "string") {
     return {
       success: false,
@@ -33,10 +31,7 @@ export async function toggleAttendanceAction(
 
   try {
     const cookieStore = await cookies();
-    const isAttending = await checkUserAttendanceStatusService(
-      agendaId,
-      cookieStore,
-    );
+    const isAttending = await checkUserAttendanceStatusService(agendaId, cookieStore);
 
     if (isAttending) {
       await leaveAgendaAttendanceService(agendaId, cookieStore);
@@ -64,9 +59,7 @@ export async function toggleAttendanceAction(
   } catch (err) {
     return {
       success: false,
-      errors: [
-        err instanceof Error ? err.message : "Terjadi kesalahan pada server.",
-      ],
+      errors: [err instanceof Error ? err.message : "Terjadi kesalahan pada server."],
     };
   }
 }
@@ -74,9 +67,7 @@ export async function toggleAttendanceAction(
 /**
  * Server action for admin to fetch attendees of an agenda
  */
-export async function getAgendaAttendeesAction(
-  agendaId: string,
-): Promise<AttendanceActionResult> {
+export async function getAgendaAttendeesAction(agendaId: string): Promise<AttendanceActionResult> {
   if (!agendaId) {
     return {
       success: false,
@@ -86,10 +77,7 @@ export async function getAgendaAttendeesAction(
 
   try {
     const cookieStore = await cookies();
-    const attendees = await getAgendaAttendeesAdminService(
-      agendaId,
-      cookieStore,
-    );
+    const attendees = await getAgendaAttendeesAdminService(agendaId, cookieStore);
     return {
       success: true,
       attendees,
@@ -97,9 +85,7 @@ export async function getAgendaAttendeesAction(
   } catch (err) {
     return {
       success: false,
-      errors: [
-        err instanceof Error ? err.message : "Gagal memuat data peserta.",
-      ],
+      errors: [err instanceof Error ? err.message : "Gagal memuat data peserta."],
     };
   }
 }

@@ -15,9 +15,7 @@ export function useReopenPark() {
     setIsLoading(false);
 
     if (res.success) {
-      setMessage(
-        "Berhasil membuka kembali taman. Pengumuman penutupan dibersihkan.",
-      );
+      setMessage("Berhasil membuka kembali taman. Pengumuman penutupan dibersihkan.");
       if (onSuccess) onSuccess();
     } else {
       setMessage(res.error || "Gagal membuka kembali taman.");

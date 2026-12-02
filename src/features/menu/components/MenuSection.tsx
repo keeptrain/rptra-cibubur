@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-  CalendarCheck,
-  CalendarDays,
-  Clock,
-  ChevronRight,
-  User,
-  ShieldCheck,
-} from "lucide-react";
+import { CalendarCheck, CalendarDays, Clock, ChevronRight, User, ShieldCheck } from "lucide-react";
 
 interface MenuSectionProps {
   isAdmin: boolean;
@@ -36,8 +29,7 @@ export default function MenuSection({ isAdmin, userEmail }: MenuSectionProps) {
             description: "Atur jadwal 7-hari & pengumuman libur taman",
             href: "/jam-operasional",
             icon: Clock,
-            iconBg:
-              "bg-emerald-50 text-emerald-600 border border-emerald-200/60",
+            iconBg: "bg-emerald-50 text-emerald-600 border border-emerald-200/60",
           },
         ]
       : []),
@@ -53,9 +45,7 @@ export default function MenuSection({ isAdmin, userEmail }: MenuSectionProps) {
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-bold text-slate-900">
-                {userEmail}
-              </span>
+              <span className="text-xs font-bold text-slate-900">{userEmail}</span>
               {isAdmin && (
                 <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-bold text-emerald-800">
                   <ShieldCheck className="size-3" /> Admin
@@ -88,12 +78,8 @@ export default function MenuSection({ isAdmin, userEmail }: MenuSectionProps) {
                     <Icon className="size-5" />
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-slate-900">
-                      {item.title}
-                    </h4>
-                    <p className="text-xs font-medium text-slate-500">
-                      {item.description}
-                    </p>
+                    <h4 className="text-xs font-bold text-slate-900">{item.title}</h4>
+                    <p className="text-xs font-medium text-slate-500">{item.description}</p>
                   </div>
                 </div>
 
