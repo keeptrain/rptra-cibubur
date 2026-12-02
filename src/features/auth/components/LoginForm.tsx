@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import EmailStep from "./EmailStep";
 import OtpStep from "./OtpStep";
-import { STATIC_ENV } from "@/lib/static-env";
+import { ENV } from "@/lib/env";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 
 export default function LoginForm() {
@@ -56,7 +56,7 @@ export default function LoginForm() {
         {step === "email" ? (
           <>
             <EmailStep defaultEmail={email} onSuccessNext={handleEmailSuccessNext} />
-            {!STATIC_ENV.isProduction && (
+            {!ENV.isProduction && (
               <NativeSelect
                 className="mt-6 w-full"
                 value={email}

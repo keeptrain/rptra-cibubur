@@ -1,4 +1,7 @@
+import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
+
+const env = loadEnv("development", process.cwd(), "");
 
 export default defineConfig({
   resolve: {
@@ -12,5 +15,6 @@ export default defineConfig({
     globals: true,
     restoreMocks: true,
     clearMocks: true,
+    env: { ...env },
   },
 });

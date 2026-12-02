@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Inter } from "next/font/google";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { STATIC_ENV } from "@/lib/static-env";
+import { ENV } from "@/lib/env";
 import { Analytics } from "@vercel/analytics/next";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -18,7 +18,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rptra-cibubur.vercel.app";
+const siteUrl = ENV.siteUrl;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -147,7 +147,7 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-full flex-col">
         <NuqsAdapter>{children}</NuqsAdapter>
-        {STATIC_ENV.isProduction && <Analytics />}
+        {ENV.isProduction && <Analytics />}
       </body>
     </html>
   );

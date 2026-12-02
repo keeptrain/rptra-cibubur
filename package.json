@@ -2,13 +2,15 @@
   "name": "rptra-cibubur",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node scripts/validate-env.mts && next dev",
+    "build": "node scripts/validate-env.mts production && next build",
+    "start": "node scripts/validate-env.mts production && next start",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
-    "test": "vitest run"
+    "test": "vitest run",
+    "validate-env": "node scripts/validate-env.mts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
@@ -31,6 +33,7 @@
     "valibot": "^1.5.0"
   },
   "devDependencies": {
+    "@next/env": "^16.4.6",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^20.19.43",
     "@types/react": "^19.3.3",

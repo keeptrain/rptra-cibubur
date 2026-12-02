@@ -1,20 +1,7 @@
 "use server";
 
 import { headers } from "next/headers";
-
-const TURNSTILE_SECRET = process.env.TURNSTILE_SECRET;
-const TURNSTILE_HOSTNAMES = (process.env.TURNSTILE_HOSTNAMES ?? "")
-  .split(",")
-  .map((h) => h.trim())
-  .filter(Boolean);
-
-if (!TURNSTILE_SECRET) {
-  throw new Error("TURNSTILE_SECRET is not configured");
-}
-
-if (TURNSTILE_HOSTNAMES.length === 0) {
-  throw new Error("TURNSTILE_HOSTNAMES is not configured");
-}
+import { ENV } from "@/lib/env";
 
 export async function getTurnstileFormData(
   formData: FormData,
@@ -33,19 +20,11 @@ export async function verifyTurnstile({
   expectedAction: string;
   remoteIp?: string | null;
 }): Promise<{ success: boolean; error?: string }> {
-  const secret = TURNSTILE_SECRET;
-  const hostnames = TURNSTILE_HOSTNAMES;
-
-  if (!secret) {
-    return { success: false, error: "TURNSTILE_SECRET not configured" };
-  }
+  const secret = ENV.turnstileSecret;
+  const hostnames = ENV.turnstileHostnames;
 
   if (!token || token.length === 0 || token.length > 2048) {
     return { success: false, error: "Missing token" };
-  }
-
-  if (hostnames.length === 0) {
-    return { success: false, error: "TURNSTILE_HOSTNAMES not configured" };
   }
 
   let result: {
