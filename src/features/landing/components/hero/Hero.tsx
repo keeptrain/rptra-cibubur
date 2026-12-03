@@ -19,14 +19,14 @@ export default async function Hero() {
   );
 
   return (
-    <section id="hero" className="mx-auto flex min-h-screen w-full max-w-7xl flex-col">
-      <div className="grid grid-cols-1 items-center gap-6 p-4 md:gap-0 lg:grid-cols-2 px-8 py-4">
-        <div className="space-y-6">
+    <section id="hero" className="mx-auto flex w-full max-w-7xl flex-col">
+      <div className="grid grid-cols-1 items-center gap-5 px-4 py-4 sm:px-6 lg:grid-cols-2 lg:gap-x-8 lg:gap-y-6 lg:px-8 lg:py-6">
+        <div className="space-y-2.5 sm:space-y-3">
           <Suspense fallback={<ParkStatusBadgeSkeleton />}>
             <TamanStatus promise={dataPromise} />
           </Suspense>
 
-          <h1 className="text-3xl leading-[1.1] font-semibold tracking-tight sm:text-5xl lg:text-6xl">
+          <h1 className="text-3xl leading-[1.08] font-semibold tracking-tight sm:text-4xl lg:text-5xl">
             Taman RPTRA
             <br />
             Cibubur{" "}
@@ -46,7 +46,7 @@ export default async function Hero() {
             width={1920}
             height={1080}
             loading="eager"
-            className="w-full object-cover"
+            className="h-48 w-full object-cover sm:h-60 lg:h-120"
           />
         </div>
 
