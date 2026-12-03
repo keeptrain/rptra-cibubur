@@ -39,6 +39,27 @@ export function KegiatanTerakhirSkeleton() {
   );
 }
 
+export function ParkStatusBadgeSkeleton() {
+  // Meniru ukuran Badge (h-5, rounded-full) agar tidak ada layout shifting
+  return <Skeleton className="h-5 w-24 rounded-full" />;
+}
+
+export function KegiatanGridSkeleton() {
+  // Meniru struktur grid "Kegiatan" (Terdekat / Terakhir) agar tidak ada layout shifting
+  return (
+    <div className="grid grid-cols-2 divide-x divide-emerald-200/80">
+      {[0, 1].map((idx) => (
+        <div key={idx} className={`min-h-24 space-y-1 py-4 ${idx === 0 ? "pr-6" : "px-6"}`}>
+          <Skeleton className="h-4 w-20" />
+          <Skeleton className="h-5 w-3/4" />
+          <Skeleton className="h-4 w-2/3" />
+          <Skeleton className="h-4 w-1/2" />
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function HeroBottomSkeleton() {
   // Struktur & ukuran disamakan dengan HeroBottom agar tidak ada layout shifting
   return (

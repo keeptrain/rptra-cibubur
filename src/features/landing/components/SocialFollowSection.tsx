@@ -1,4 +1,4 @@
-import { ArrowUpRight, ArrowUpRightIcon } from "lucide-react";
+import { ArrowUpRightIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const SOCIALS = [
@@ -9,7 +9,7 @@ const SOCIALS = [
 
 export default function SocialFollowSection() {
   return (
-    <section className="bg-neutral-900 py-5 md:py-10">
+    <section id="social-media" className="scroll-margin-top-16 bg-neutral-900 py-5 md:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center justify-between gap-4 rounded-none py-4 sm:flex-row sm:py-6">
           <h2 className="flex items-center gap-4 text-2xl font-semibold tracking-tight sm:text-3xl">
