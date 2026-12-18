@@ -15,11 +15,24 @@ create table if not exists public.park_operation_logs (
 -- Grant table-level SELECT privileges to anon and authenticated roles
 grant select on public.park_operation_logs to anon, authenticated;
 
+-- Grant INSERT & UPDATE privileges to authenticated role (moved from 20260816000002_seed_admin_role.sql,
+-- which ran before this table existed)
+grant insert, update on public.park_operation_logs to authenticated;
+
 -- Policies for public reading
 drop policy if exists "Allow public read on park_operation_logs" on public.park_operation_logs;
 create policy "Allow public read on park_operation_logs"
   on public.park_operation_logs for select
   to anon, authenticated using (true);
+
+-- RLS policy for admin insert based on auth.jwt() app_metadata role (also moved from 20260816000002)
+drop policy if exists "Allow admin insert on park_operation_logs" on public.park_operation_logs;
+create policy "Allow admin insert on park_operation_logs"
+  on public.park_operation_logs for insert
+  to authenticated
+  with check (
+    (auth.jwt() -> 'app_metadata' ->> 'role') = 'admin'
+  );
 
 -- Grant UPDATE on park_operating_hours to authenticated role
 grant update on public.park_operating_hours to authenticated;
